@@ -1,5 +1,7 @@
 # Which detectors belong in a manuscript benchmark?
 
+**Role in the revised study** • These are published comparisons only. No manuscript uploads, paid access or closed detection service is part of the current plan. The paired protocol below applies only if equivalent, rights-cleared evidence ever becomes openly available.
+
 **Evidence checked on 14 December 2026.** These are candidates for a paired test on English medical and AI papers. Vendors ran the tests in the table on different populations, with different definitions of a positive result. No service was queried with manuscripts and no license or research credits are assumed.
 
 | Candidate | What the score measures | Vendor result and eligibility |

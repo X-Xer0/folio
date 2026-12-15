@@ -55,3 +55,21 @@
 ## Later decisions
 
 B4 and B5 are research decision records, not authorization to purchase, train or publish. Document a permitted comparator matrix, pilot costs and a development-only ablation proposal. If evidence favors an existing system, preserve that result. D3, E1 and E2 belong to independent study personnel. Create any later model plan only after the relevant design has been reviewed and a new instruction releases it.
+
+## Added evaluation work after the open-data revision
+
+The new priority is R4–R6 in [the queue](../../../agents/queue.csv). The following are study designs for later release, with no implementation in this turn. Use the [frontier challenge](../../../evidence/frontier.md) and the [plagiarism protocol](../../../protocol/plagiarism.md) as separate specifications.
+
+### B6 • Source evidence review
+
+- [ ] Write the proposed protocol only in `study/reuse-evaluation.md`. Start with a traceable earlier source, a valid citation, two versions of the same work and a document whose source is absent.
+- [ ] Check that an authorized test source stays searchable, the query and future versions cannot be retrieved as answers, and training examples never contain test-family derivatives.
+- [ ] Check that a retrieved pair without distinctive reuse cannot become a finding. List exact-match, paraphrase, mosaic and translation metrics, plus false referrals on legitimate overlap.
+- [ ] Have a reviewer trace a two-source example with one excluded source. Both links count in end-to-end recall. Only the available link counts in conditional retrieval recall.
+
+### B7 • Held-out frontier comparison
+
+- [ ] Draft `study/frontier-evaluation.md`. Record each named release and document whether any output is actually eligible. Keep a model used as judge out of generator counts.
+- [ ] Check a family of five retained positive variants with four signals and one abstention. Report four of five detections, zero silent misses and one family failing complete detection.
+- [ ] Check two independent channels each alerting on ten clean papers among 10,000. Distinct alerts mean 20 affected papers and an observed combined rate of 0.2%. Identical alerts mean ten affected papers and 0.1%. Neither alone establishes the confidence bound.
+- [ ] Freeze the comparison and stop for independent statistical review. An unsupported release must have no reported detection rate. Keep the original zero-miss goal distinct from relative model improvements.

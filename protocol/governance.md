@@ -1,5 +1,7 @@
 # Policy, disclosure and editorial validation
 
+**Scope update** • This chapter describes a potential editorial evaluation. The current open-only research must use reusable public material and synthetic examples. No private histories, contact with authors or submission processing is planned. Evaluate whether [source matches](plagiarism.md) improve review separately from whether a drafting signal helps. Neither outcome is a finding of misconduct.
+
 Freeze the actual rule for the venue, track, article type, role and submission date. Save its public URL, retrieval date, effective period, exact version and accountable human interpreter. Rules below were checked on 14 December 2026. They illustrate why a single global violation score would be misleading.
 
 | Source | Consequence for the study |

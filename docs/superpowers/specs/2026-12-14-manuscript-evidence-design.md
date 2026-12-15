@@ -1,10 +1,10 @@
-# Research proposal for assessing AI contributions to a manuscript
+# Research proposal for assessing AI contributions and unattributed reuse
 
 **Status** • Candidate design for later review, 14 December 2026. Only research and environment preparation have been requested. No implementation decision or performance claim is implied.
 
 ## What the first study should decide
 
-Can screened English full papers be referred for confidential review of **surviving substantive model drafting** more reliably than with five strong market engines, with a separate exploratory comparison to open methods and a breakdown after human revision, while limiting referrals of human, professionally edited, translated and lightly polished work? Test medicine and AI separately. A second study should measure whether adding screening to a universal declaration improves editorial decisions and whether optional records add value beyond both.
+Can the strongest reproducible approach using free open data detect **surviving substantive model drafting** on the weakest current release and recover earlier sources of **unattributed reuse** while protecting legitimate editing, translation and attributed overlap? Test the [current generator roster](../../../evidence/frontier.md) and [source-reuse protocol](../../../protocol/plagiarism.md) independently. Retain the market-engine comparison as a conditional objective requiring equivalent open evidence. Zero observed misses is the stretch objective. No-signal never confers clearance. Test medicine and AI separately. A second study should measure whether adding screening to a universal declaration improves editorial decisions and whether optional records add value beyond both.
 
 An example illustrates the limit. A clinician writes a paragraph and accepts a grammar correction. Another author pastes exactly that final paragraph after asking a model to compose it from notes. A text-only analysis receives the same input. It cannot always determine the history. A paper can also be entirely human-written while every experiment uses an AI system. These cases force different evidence requirements.
 
@@ -15,19 +15,21 @@ An example illustrates the limit. A clinician writes a paragraph and accepts a g
 | Approach | What it can deliver | What could defeat it | Decision |
 |---|---|---|---|
 | Uniform disclosure plus optional records | A low-cost account of writing, methods and non-text use for every cooperating author | Incomplete records, missed events, participation bias | Mandatory comparator for utility. Useful independently of detection. |
-| Passive analysis of a paper | Coverage of legacy literature and submissions without logs | Similar text from different histories, translation, template and extraction artifacts | Benchmark on common text alone. License or reuse a strong baseline if a bespoke model adds little. |
+| Passive analysis of a paper | Coverage of legacy literature and submissions without logs | Similar text from different histories, translation, template and extraction artifacts | Benchmark on common text alone. Reuse a strong open baseline if a bespoke model adds little. |
 | Separate text, process and disclosure evidence with venue-specific review | A specific question, its scope, alternatives and an audit trail | Cost, privacy, conflicting records, reviewer anchoring | Recommended research path. Keep each channel independently measurable. |
 
 Prohibit retrospective rankings of authors, institution profiles, covert keylogging, percentage-of-guilt displays and automatic acceptance, rejection, misconduct findings or external complaints. Do not train on complaints, low-quality reviews or the presence of AI as a study subject as labels of writing behavior.
 
-## One assessment, four independent records
+## One assessment, five independent records
 
 1. **Text** receives only the authorized, anonymized assessment view. Its outputs are review signal, no signal at the tested sensitivity, abstention or processing failure. Store the document decision separately from any proposed localization, the eligible word count, exclusions and reasons. A low score can miss AI. Neither a native percent nor a passage highlight proves a writing event.
 2. **Process** may contain an author-supplied version diff, explicitly consented event receipt or provider verification. Record issuer, version binding, scope, validation status, contradictions and uncovered periods. A valid assertion about a figure cannot authenticate surrounding prose. Missing evidence stays unknown.
 3. **Disclosure** records the author's own role descriptions, locations in the submission package, tool/version when given, and whether required fields can be assessed. Distinguish unavailable cover letter from a confirmed omission. A documented draft may be allowed.
 4. **Research integrity** may separately record a reference mismatch, unverified data claim or missing reporting element. Require a direct source and human verification. Never feed these results into the writing score or deduce fabrication, scientific invalidity, intent or authorship from prose.
 
-Only a trained editor interprets the four records together. A later system should preserve dissent between them. Testing the text channel must hide every other channel, including the author statement, editing log, generated filenames, article time, publisher, identity and metadata.
+5. **Source reuse** examines authorized earlier versions, aligned excerpts, chronology and attribution. Preserve matched but credited text and unsearchable sources as distinct outcomes. Never feed a writing score into source retrieval or an overlap percentage into drafting labels.
+
+Only a trained editor interprets the five records together. A later system should preserve dissent between them. Testing the text channel must hide every other channel, including the author statement, editing log, generated filenames, article time, publisher, identity and metadata.
 
 ## Candidate study pipeline
 
@@ -62,4 +64,4 @@ This note is fictional. It illustrates language for a future user study. If the 
 
 ## Decision boundaries
 
-Proceed to comparative research only when a usable reference cohort and permitted comparator access are feasible. Release the evidence ledger and protocol even if every detector fails. If disclosure alone achieves equivalent editorial outcomes at lower burden, recommend it. If only bulk indicators generalize, restrict output to aggregate estimates with uncertainty and prohibit individual flags. If one specialty passes, describe that specialty precisely.
+Proceed within the free, open evidence available. Leave any unavailable proprietary comparison unscored. Release the evidence ledger and protocol even if every detector fails. If disclosure alone achieves equivalent editorial outcomes at lower burden, recommend it. If only bulk indicators generalize, restrict output to aggregate estimates with uncertainty and prohibit individual flags. If one specialty passes, describe that specialty precisely.

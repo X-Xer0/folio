@@ -1,0 +1,15 @@
+target,surface_or_revision,role,open_status,matched_full_paper_validation,source_id,priority
+GPT-6.3 Astra,gpt-6.3-astra,generator,open matching outputs unverified,missing,F01,current
+GPT-6.3 Astra Healthcare,healthcare configuration,generator,open matching outputs unverified,missing,F02,current
+GPT-6.2 Sol,API release,generator,open matching outputs unverified,missing,F01,current
+GPT-6 Luna,API release,generator,open matching outputs unverified,missing,F01,current
+GPT-6.1 Sol,earlier release,generator,verify open corpus subset,missing,V06,bridge
+GPT-6 Astra,earlier release,generator,scientific passage results only,missing,F03,bridge
+Claude Fable 5.2,claude-fable-5-2,generator,open matching outputs unverified,missing,F04,current
+Claude Opus 5.5,claude-opus-5-5,generator,passage evidence and open leads,missing,F05,current
+Claude Sonnet 5.5,claude-sonnet-5-5,generator,open matching outputs unverified,missing,F04,current
+Gemini 4 Neon,model card,generator,open matching outputs unverified,missing,F06,current
+Gemini 4 Carbon,release announcement,generator,open matching outputs unverified,missing,F07,current
+Gemini 4 Argon,release announcement,generator,vendor general prompt test only,missing,F08,current
+DeepSeek V4.1 Flash,1214,generator,MIT weights subject to revision checks,missing,F10,open
+Qwen4 35B A3B,exact revision to be pinned,generator,Apache 2.0 weights subject to revision checks,missing,F11,open

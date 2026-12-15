@@ -8,6 +8,8 @@ General web and scientific literature searches led to primary records on journal
 
 | Family | Terms to repeat | Prioritize |
 |---|---|---|
+| Newest generators | GPT-6.3 Astra, GPT-6.2, Claude Opus 5.5, Fable 5.2, Gemini 4 Neon, Qwen4, DeepSeek V4.1 + generated scientific writing detection, public dataset cards and reported model | Match version, generation role, underlying license and exact manuscript test. Separate scoring models from generators. |
+| Open plagiarism | PAN 2025 and 2026, multi-source retrieval, scientific reuse, translation, content licensing, version pairs and credited summaries | Organizer terms, corrected paper tables, data licenses, source chronology and missing-source tests |
 | Medical | biomedical OR medical OR oncology OR surgery OR nursing + AI-generated abstracts + detectors + full manuscripts + polished OR translated | Matched papers, independent evaluation, exact thresholds and task-specific controls |
 | AI papers | arXiv OR ACL OR ICLR + scientific paper detection + coauthoring OR AI polishing OR proofreading OR mathematical proofs | Primary results tables, distinct seeds, released resources and realistic tasks |
 | Robustness | LLM generated text + TPR at low FPR + unseen domain OR version shift OR paraphrase OR localization | Held-out model families, end-to-end paper false alarms, contemporary challenge sets |
@@ -21,7 +23,7 @@ Prefer exact sample and denominator over summaries. Keep peer-reviewed articles,
 
 ## Reading the register
 
-The UTF-8 [CSV](sources.csv) records the source ID, source year or undated status, title or short identifying label, evidence type, URL, observation and caveat. M and A are the detailed medical and AI tables. V includes vendor and comparator evidence. S covers general methods, fairness, drift and provenance. P covers policy. R covers access and statistics. One article may support two distinct observations. M09 and V19 share a source. There are 100 evidence records and 99 distinct URLs in this edition. Count unique URLs separately from evidence rows. URLs identify the public records, with no downloaded article bodies.
+The UTF-8 [CSV](sources.csv) records the source ID, source year or undated status, title or short identifying label, evidence type, URL, observation and caveat. M and A are the detailed medical and AI tables. V includes vendor and comparator evidence. S covers general methods, fairness, drift and provenance. P covers policy. R covers access and statistics. The register tracks evidence records, including multiple observations from the same publication. The update adds L for public generation data, J for reuse benchmarks, F for frontier releases and K for plagiarism methods and rights. There are 166 evidence records and 162 distinct URLs. Multiple URLs may reference one work. Four repeated URL pairs are M09/V19, A10/L12, S14/L11 and V06/F15. Count unique URLs separately from evidence rows. URLs identify the public records, with no downloaded article bodies.
 
 ## Limitations and refresh procedure
 

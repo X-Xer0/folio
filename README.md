@@ -1,13 +1,16 @@
-# AI use in research papers
+# AI use and plagiarism in research papers
 
 **Research workspace • 14 December 2026 • Research and setup only**
 
-[Read the main study](RESEARCH.md) first. It explains what leading detectors measure, where the evidence breaks down and what would establish a better result in medicine and AI. The recommended first investment is an independent writing-history benchmark. There is no detector, experiment result or deployment in this directory.
+[Read the main study](RESEARCH.md) first. It explains what leading detectors measure, where the evidence breaks down and what would establish a better result in medicine and AI. The revised project has two independent questions. Can it find traceable AI drafting, and can it locate earlier sources of unattributed reuse? Use only free, openly reusable data. Commercial results inform comparison and impose no service dependency. There is no detector, experiment result or deployment in this directory.
 
 ## Find the evidence
 
 | Need | Read |
 |---|---|
+| First priority | [Current model evidence and tests](evidence/frontier.md) and [14 target releases and configurations](evidence/frontier-roster.csv) |
+| Free evidence for current AI models | [Public dataset audit](evidence/open-frontier.md) |
+| Plagiarism screening | [Source retrieval and attribution plan](protocol/plagiarism.md) and [open benchmark audit](evidence/plagiarism-data.md) |
 | Meaning of drafting, editing, disclosure and provenance | [Glossary](GLOSSARY.md) and [design proposal](docs/superpowers/specs/2026-12-14-manuscript-evidence-design.md) |
 | Products, eligibility and provider verification | [Market comparison](evidence/products.md) |
 | Study-level findings and limitations | [Medical literature](evidence/clinical.md) and [AI research literature](evidence/scholarly.md) |
@@ -19,6 +22,6 @@
 
 ## Hand off to another agent
 
-Read [AGENTS.md](AGENTS.md), then use [START.md](agents/START.md) and [the task queue](agents/queue.csv). The first three tasks are bounded evidence reviews. Future technical tasks have separate activation criteria in the [evaluation plan](docs/superpowers/plans/2026-12-14-evaluation.md). No work is scheduled. [Environment instructions](environment/README.md) cover the tested local documentation environment and a portable restore.
+Read [AGENTS.md](AGENTS.md), then use [START.md](agents/START.md) and [the task queue](agents/queue.csv). Start with R4 and R5 for current model evidence and open source coverage. R6 checks combined safety. The other research cards remain available. Future technical tasks have separate activation criteria in the [evaluation plan](docs/superpowers/plans/2026-12-14-evaluation.md). No work is scheduled. [Environment instructions](environment/README.md) cover the tested local documentation environment and a portable restore.
 
-The main design choices are proposals. English full manuscripts and confidential editorial evaluation come first. The research targets broader languages, shorter formats and specialty coverage in separate tests. The initial safety target, sample sizes and minimum gains need review before registration. No external service or research partner is assumed to be available.
+The main design choices are proposals. Open abstracts and paragraphs are starting points until adequately labeled full papers exist. English full manuscripts remain the primary intended scope. Private editorial evaluation is outside the current open-data scope. The research targets broader languages, shorter formats and specialty coverage in separate tests. The initial safety target, sample sizes and minimum gains need review before registration. No external service or research partner is assumed to be available.

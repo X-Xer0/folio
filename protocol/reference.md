@@ -1,5 +1,7 @@
 # Reference standard and corpus design
 
+**Open-data boundary** • Only records with verified free reuse rights enter these studies. T1 is aspirational unless a fully documented, consented and openly released history meets the evidence requirements. This phase includes no recruitment, private logs or restricted data. Historical and controlled tests must retain their T2–T4 limitations. The [plagiarism protocol](plagiarism.md) defines separate source evidence. Source matching cannot substitute for a drafting label.
+
 **Primary estimand** • The probability that a fixed screening procedure flags an eligible manuscript given a defined, documented writing history. A unit is a single submitted version from an independent source family. Labels describe the text actually retained. The second, process-level question is whether a tool was used at any point. Always report these separately.
 
 ## 1. Record events before assigning labels

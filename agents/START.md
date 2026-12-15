@@ -1,8 +1,16 @@
 # Start one small task
 
-For an evidence update, paste the first block into the next agent session with this directory open. For a later build, use the second only with the owner's new instruction. The queue is a roadmap. No scheduled automation or background workers are active.
+For an evidence update, choose the current model audit or the open plagiarism data review. Use the evaluation worker block only with a later explicit build instruction. The queue is a roadmap. No scheduled automation or background workers are active.
 
-### Evidence worker
+### Current model audit first
+
+> Read AGENTS.md and task R4. Audit the 14 targets in evidence/frontier-roster.csv against the public records in evidence/open-frontier.md. Record exact release, requested and returned identity, role, study unit, operation, domain, upstream license, number of independent families where verified, and missing evidence. Write agents/notes/R4.md with URLs. No downloads, scores, credentials, service calls or registrations. Keep unknowns explicit.
+
+### Open plagiarism data review
+
+> Read AGENTS.md and task R5. Use protocol/plagiarism.md and evidence/plagiarism-data.md. Identify two open medical and two open AI source routes, one legitimate overlap control per domain and a missing-source test. Review published licenses and permitted access paths. Distinguish index rights from metadata rights. Write only agents/notes/R5.md and stop. No acquisitions or coding.
+
+### Commercial evidence worker
 
 > Read AGENTS.md and locate R1 in agents/queue.csv. Recheck the official sources behind V01–V18 for changes since the recorded date. Write the proposed changes to agents/notes/R1.md with dated links, exact release identifiers, input restrictions, scoring units and uncertainties. If nothing changed record what you checked. Do not contact vendors, spend money, run detectors or use manuscripts. Stop after a self-check and the handoff.
 
@@ -16,6 +24,6 @@ For an evidence update, paste the first block into the next agent session with t
 
 ## Coordination
 
-Keep one owner per task. R1, R2 and R3 can be reviewed independently in separate note files. A coordinator resolves overlaps and maintains the queue. Assign at most one work packet per cheap-agent context. Ask for a compact summary instead of sending the entire literature register repeatedly. Reserve specialist review for contested histories, legal/ethics decisions, test design, privacy and interpretation of a deployment claim. Avoid passing private context between agents. If a later project uses branches, isolate changes and integrate only after review.
+Keep one owner per task. R1 through R6 can be reviewed independently in separate note files. A coordinator resolves overlaps and maintains the queue. Assign at most one work packet per agent context. Ask for a compact summary instead of sending the entire literature register repeatedly. Reserve specialist review for contested histories, legal/ethics decisions, test design, privacy and interpretation of a deployment claim. Avoid passing private context between agents. If a later project uses branches, isolate changes and integrate only after review.
 
 Work by phases. **Ready** means the note can be assigned in a future research turn. **Held** means authorization or prerequisites remain. **Human** means the decision belongs to a person. **Sealed** means evaluation staff control the evidence. Neither scheduling nor automatic release is configured.

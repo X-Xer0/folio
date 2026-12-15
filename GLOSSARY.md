@@ -46,3 +46,20 @@ The proportion of eligible manuscripts receiving a screening decision. An **abst
 
 **Policy determination**\
 The human assessment of a documented practice under the venue rules in force for the specific track, manuscript type and submission date.
+
+## Source reuse
+
+**Source match**\
+A traceable alignment between material in the assessed version and an identified document. It may reflect a legitimate quotation, prior version or shared convention.
+
+**Attribution**\
+The acknowledgment of a source and the context identifying the extent of reused material.
+
+**Plagiarism concern**\
+A **source match** with sufficiently distinctive reuse and an unresolved question about **attribution** that warrants review. A human applies the relevant editorial rules.
+
+**Index coverage**\
+The fraction of independently established prior sources actually represented by eligible versions in the searchable collection.
+
+**Silent miss**\
+A documented positive case that receives a no-signal decision. **Abstentions** and failures also reduce effective detection and are reported separately.

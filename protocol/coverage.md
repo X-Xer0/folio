@@ -1,5 +1,7 @@
 # Coverage across medicine, AI and their intersection
 
+**Open-only constraint** • This map applies to the AI and source-reuse studies. Record available full text, usable abstracts, source visibility and generator labels separately in each stratum. Seek only permitted open cases. Report every empty cell. Direct recruitment is outside current scope.
+
 **Design goal** • Make missing coverage visible. Each row below defines a sampling stratum and the most important counterexample to include. The rows describe future recruitment. None is certified. “All medicine” is an aspiration that needs repeated specialty-level validation.
 
 ## Sampling plan

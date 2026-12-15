@@ -1,10 +1,23 @@
-# Detecting AI use in medical and AI research papers
+# AI use and plagiarism in medical and AI research papers
 
 **Research synthesis and proposed study • 14 December 2026**
 
 ## The decision
 
-Invest first in a **benchmark built from documented writing histories**. Run a low-cost, blinded comparison of existing methods before funding a custom model. The strongest opportunity is detecting substantive model drafting that survives real revision while protecting authors who use legitimate translation, editing or conventional scientific language. Proving that distinction would be valuable even if the best outcome were an existing detector plus better editorial procedures.
+Invest first in **two open benchmarks**. The first asks whether the latest models leave detectable drafting evidence after realistic revision. The second asks whether earlier sources of unattributed reuse can be recovered, including after an AI rewrite. Preserve independent outcomes. An author can copy without using AI, and a model can draft without copying.
+
+**The new priority is to minimize missed cases on the weakest supported generator and workflow.** Measure every miss, including processing failures, without lowering protections for genuine authors. A result below threshold cannot certify that a paper is human-written or original. Open evidence falls short of proving universal detection.
+
+| Start here | What the evidence changes |
+|---|---|
+| [Current frontier tests](evidence/frontier.md) | In [SnapJudge Appendix F](https://arxiv.org/html/2610.21062v2#A6), Pangram 4 labeled only 21.1% of GPT-6 Astra and 21.9% of Claude Opus 5.5 extracted scientific prose passages as AI or mixed. These are small, controlled passage experiments. The newest releases need new tests. |
+| [Free model-output datasets](evidence/open-frontier.md) | The most practical initial cases are arXiv abstract variants. The available biomedical examples are too sparse to validate current generators or subtle edits. Keep unverified releases visibly untested. |
+| [Plagiarism study](protocol/plagiarism.md) | Retrieve earlier sources, align the reused passages and examine attribution. Test exact copying, patchwriting, mosaics, paraphrase and translation. Show where the index has no coverage. |
+| [Open reuse benchmarks](evidence/plagiarism-data.md) | Use clearly reusable material and version links. Treat copyrighted research-only benchmark scores as context. Separate credited overlap from actionable concerns. |
+
+The proposed shared corpus would use only free, openly reusable material with verified terms. The earlier market panel is a comparison objective conditional on availability of valid public evidence. No paid API, private manuscript collection, restricted benchmark or external scoring service is required. The immediate comparator is the strongest reproducible open baseline on the same data.
+
+**What the original AI-writing studies still tell us.** The strongest opportunity is detecting substantive model drafting that survives real revision while protecting authors who use legitimate translation, editing or conventional scientific language. Proving that distinction would be valuable even if the best outcome were an existing detector plus better editorial procedures.
 
 A manuscript can support an estimate about the prose it contains. The same text can follow different writing histories. A model can advise on an analysis, generate discarded drafts or edit a cover letter without leaving evidence in the paper. No text-only system can identify every such event. A credible service must say what it examined, what its evidence can support, how often it errs in the relevant population and why it sometimes withholds a result.
 
@@ -22,6 +35,7 @@ A manuscript can support an estimate about the prose it contains. The same text 
 
 | Question | Best evidence | Output worth studying |
 |---|---|---|
+| Did this passage reuse an earlier source without adequate attribution? | Earlier licensed version, matched spans, chronology and attribution review. | Source-linked concern with benign alternatives and coverage gaps. |
 | Was connected prose substantially drafted by a model? | Independent, version-linked writing history for labels. Passive text screening for the candidate. | Document-level review signal, uncertainty, abstention and separately validated localization. |
 | Did AI edit or translate human writing? | Paired original and revised text plus an accepted-event record. | Distinct type and scope of assistance. A control for the substantive-drafting endpoint. |
 | Was AI used to design, analyze, code or illustrate the research? | Author declaration, records, methods and authorized artifacts. | Role-specific evidence with missing information identified. |
@@ -29,7 +43,7 @@ A manuscript can support an estimate about the prose it contains. The same text 
 | Is a citation, result or image trustworthy? | Primary sources, study materials, data checks and domain review. | Independently verified concern about the item in question. |
 | How widespread is usage across a field? | Population sampling, time controls and validated mixture estimates. | Aggregate trends with uncertainty. No list of purported users. |
 
-The first row is the proposed competitive benchmark. The next four need different evidence. The last is a research program in its own right. A legitimate tool may support all six questions with separate reporting and validation. A single “AI percentage” collapses them.
+The first two questions define the main benchmarks. The other questions need separate evidence. A legitimate tool may support all six questions with separate reporting and validation. A single “AI percentage” collapses them.
 
 ## 2. Where the evidence is strongest and weakest
 
@@ -61,7 +75,7 @@ In more than 15 million biomedical abstracts, [Kobak and colleagues](https://pub
 
 ## 3. What today's frontier means
 
-The [product comparison](evidence/products.md) identifies leading commercial options, version evidence, official eligibility, score meanings and independent tests. There is no defensible universal ranking across these materials. The proposed primary panel reflects current research-facing workflows and breadth of evidence, without assuming market share or negotiated access.
+The [product comparison](evidence/products.md) identifies leading commercial options, version evidence, official eligibility, score meanings and independent tests. There is no defensible universal ranking across these materials. The aspirational commercial panel reflects current research-facing workflows and breadth of evidence, without assuming market share or negotiated access.
 
 | Source of the result | What the organization reports | Why it cannot be the project's pass mark |
 |---|---|---|
@@ -71,7 +85,7 @@ The [product comparison](evidence/products.md) identifies leading commercial opt
 | [Originality.ai 5.0 Max](https://originality.ai/blog/introducing-originality-5-0-and-max) | 72.75% three-class accuracy in the December OpAI-Bench retest. | A multiclass endpoint over progressive revisions differs from a document false-positive ceiling. |
 | [Turnitin through iThenticate](https://guides.ithenticate.com/hc/en-us/articles/27835303398541-AI-writing-detection-in-the-Similarity-Report) | Fraction of qualifying prose, with results between 1 and 19% masked. | Treat masking consistently. A 200-word abstract cannot be padded to meet the 300-word minimum. |
 
-These results are vendor-reported. Some nominal false-positive figures are **lower** than the proposed 0.1% safety ceiling. Meeting that ceiling alone cannot establish parity. Compare all engines head-to-head on authorized, genuinely independent cases with the same costs of errors, and report their own defaults too. A reliable product may outperform a proposed model. Verify that result and prefer the simpler option if it meets the needs.
+These results are vendor-reported. Some nominal false-positive figures are **lower** than the proposed 0.1% safety ceiling. Meeting that ceiling alone cannot establish parity. Any future market comparison needs head-to-head results on authorized, independent cases with the same costs of errors and separate native defaults. Keep it unscored where such public evidence is unavailable. A reliable product may outperform a proposed model. Verify that result and prefer the simpler option if it meets the needs.
 
 [NIST's text-to-text pilot](https://www.nist.gov/publications/2024-nist-genai-pilot-study-text-text-evaluation-overview-and-results) is a useful model for independent evaluation rounds and changing generators. Its summaries differ from manuscripts. [An independent Chicago working paper](https://bfi.uchicago.edu/wp-content/uploads/2025/09/BFI_WP_2025-116.pdf) found strong commercial results on some longer texts. In other settings [a NAACL study](https://aclanthology.org/2025.findings-naacl.271/) found sensitivity as low as zero at 1% FPR for tested methods. These can both be true. Length, genre, generator, editing, reference standards and thresholds change the problem.
 
@@ -122,11 +136,11 @@ For references, compare bibliographic fields with [Crossref](https://www.crossre
 |---|---|---|
 | Can the target be labeled? | Two independent adjudicators agree on real histories, including difficult translations and rewrites. Rights and custody are explicit. | If labels collapse after review, study observed writing events or disclosure support. |
 | Can it be measured cheaply? | A small pilot estimates extraction reliability, consent yield, comparator access, discordance and annotation time. | If reliable history requires inaccessible material, limit the project to controlled benchmarks. |
-| Does a new method add value? | On development-only comparisons, mixed-case gains survive hard negatives, time shift, common text and matched FPR. | License or reuse a baseline if it performs equally well and meets privacy requirements. |
+| Does a new method add value? | On development-only comparisons, mixed-case gains survive hard negatives, time shift, common text and matched FPR. | Reuse an open baseline if it performs equally well and meets privacy requirements. |
 | Can “better” be defended? | Independent tests and replication satisfy [the complete statistical criteria](protocol/analysis.md). | Withhold the broad claim for missing products, underpowered controls, unreachable operating points or a failed domain. |
 | Is it worth using? | Shadow evaluation shows an advantage over structured disclosure alone with acceptable human burden. | Retain the disclosure route if screening offers too little incremental value. |
 
-The [pilot plan](protocol/pilot.md) allocates 240 families across three cohorts and specifies nine counterexamples and conditions for narrowing the work. The principal resource constraint is independent reference material. At a hypothetical 20 minutes per judgment, two readings of 240 cases cost 160 reviewer-hours before disputes. Three variants per family would take 480 hours if all require independent double review. Use actual pilot times to budget expansion. At the proposed safety threshold, even a test with zero errors needs 5,073 independent decisions in each of four control cells under the stated error allocation. The statistical plan explains why real sample needs may be much larger.
+The [AI pilot plan](protocol/pilot.md) proposes up to 240 families across three cohorts and specifies nine counterexamples and conditions for narrowing the work. The principal resource constraint is independent reference material. At a hypothetical 20 minutes per judgment, two readings of 240 cases cost 160 reviewer-hours before disputes. Three variants per family would take 480 hours if all require independent double review. Use actual pilot times to budget expansion. At the proposed safety threshold, even a test with zero errors needs 5,073 independent decisions in each of four control cells under the stated error allocation. The statistical plan explains why real sample needs may be much larger.
 
 ## 7. Scope of this review
 
