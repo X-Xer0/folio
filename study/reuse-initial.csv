@@ -1,0 +1,11 @@
+collection,library_size,operation,queries,any_hit,correct_first
+medical,183,exact,40,40,40
+medical,183,every12,40,40,40
+medical,183,every6,40,40,40
+medical,183,every4,40,5,5
+medical,183,absent,40,0,0
+AI,193,exact,40,40,40
+AI,193,every12,40,40,40
+AI,193,every6,40,40,40
+AI,193,every4,40,1,1
+AI,193,absent,40,0,0

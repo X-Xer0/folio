@@ -23,31 +23,38 @@ function scan(text,records,model){
  const body=text.split(/^\s*(?:references|bibliography|literature cited)\s*:?\s*$/im)[0]
  const words=tokens(body),n=words.length
  const writing=writingScore(abstract(body),model)
+ let incomplete=false
  const seen=new Set(),matches=[]
- function index(a){
+ function index(a,size){
   const map=new Map()
-  for(let i=0;i+5<=a.length;i++){
-   const key=a.slice(i,i+5).map(t=>t.v).join(' ')
+  for(let i=0;i+size<=a.length;i++){
+   const key=a.slice(i,i+size).map(t=>t.v).join(' ')
    if(!map.has(key))map.set(key,[])
-   if(map.get(key).length<15)map.get(key).push(i)
+   map.get(key).push(i)
   }
   return map
  }
- const anchors=index(words)
+ const indices=[index(words,5),index(words,3)]
  const slice=(s,a,i,j)=>s.slice(a[i].start,a[j-1].end)
  for(const [name,src,url] of records){
-  const a=tokens(src),hits=[]
+  const a=tokens(src)
+  const prior=matches.length
+  for(const size of [5,3]){
+  if(matches.length>prior)break
+  const anchors=indices[size===5?0:1],hits=[]
   // Extend matching anchors to maximal word runs, then merge nearby runs.
   let budget=20000
-  for(let i=0;i+5<=a.length&&budget>0;i++){
-   const key=a.slice(i,i+5).map(t=>t.v).join(' ')
+  for(let i=0;i+size<=a.length&&budget>0;i++){
+   const key=a.slice(i,i+size).map(t=>t.v).join(' ')
    for(const j of anchors.get(key)||[]){
+    if(--budget<0)break
     if(i&&j&&a[i-1].v===words[j-1].v)continue
-    let k=5
+    let k=size
     while(i+k<a.length&&j+k<n&&a[i+k].v===words[j+k].v&&budget-->0)k++
     hits.push({i,j,k})
    }
   }
+  if(budget<=0)incomplete=true
   hits.sort((a,b)=>a.j-b.j||b.k-a.k)
   let end=-1
   for(let h=0;h<hits.length;h++){
@@ -61,17 +68,22 @@ function scan(text,records,model){
     }
    }
    if(total<9)continue
+   if(size===3){
+    const unique=new Set(spans.map(([u])=>words.slice(u,u+3).map(t=>t.v).join(' ')))
+    if(total<18||unique.size<4||total/Math.max(x-i,y-j)<.55)continue
+   }
    end=y
    for(const [start,stop] of spans)for(let z=start;z<stop;z++)seen.add(z)
    const start=words[j].start,stop=words[y-1].end
    const context=body.slice(Math.max(0,start-65),stop+65)
-   matches.push({name,url,start,stop,total,sourceStart:a[i].start,sourceEnd:a[x-1].end,
+   matches.push({name,url,method:size===5?"word runs":"fragment chain",start,stop,total,sourceStart:a[i].start,sourceEnd:a[x-1].end,
     sample:slice(body,words,j,y).slice(0,650),source:slice(src,a,i,x).slice(0,650),
     credited:/\[\d[\d, –-]*\]|\([^()]{0,60}(?:19|20)\d\d[a-z]?\)|[“"]/.test(context)})
   }
  }
+ }
  matches.sort((a,b)=>b.total-a.total)
- return {writing,words:n,coverage:n?100*seen.size/n:0,matchedWords:seen.size,matches,sourceCount:records.length}
+ return {incomplete,writing,passages:explore(body,model),words:n,coverage:n?100*seen.size/n:0,matchedWords:seen.size,matches,sourceCount:records.length}
 }
 if(typeof module!=='undefined')module.exports={scan,writingScore}
 function abstract(body){
@@ -80,3 +92,20 @@ function abstract(body){
  return body.slice(m.index+m[0].length).split(/^\s*(?:1\.?\s+)?(?:introduction|key\s*words|index terms)\b/im)[0].trim()
 }
 if(typeof module!=='undefined')module.exports.abstract=abstract
+
+// Exploratory windows are never aggregated into a paper verdict.
+function explore(body,model){
+ const ends=/^\s*(?:1\.?\s+)?introduction\b[^\S\n]*/im.exec(body)
+ const start=ends?ends.index+ends[0].length:0
+ const clean=body.replace(/“[^”]*”|"[^"]*"|^[ \t]*>.*$/gm,x=>' '.repeat(x.length))
+ const words=tokens(clean.slice(start))
+ if(!model||(!ends&&words.length<=350))return []
+ const windows=[]
+ const size=Math.max(1,Math.ceil(words.length/Math.ceil(words.length/210)))
+ for(let i=0;i<words.length;i+=size){
+  const a=start+words[i].start,b=start+words[Math.min(i+size,words.length)-1].end
+  const result=writingScore(clean.slice(a,b),model)
+  windows.push({start:a,stop:b,count:result.count,status:result.status})
+ }
+ return windows
+}

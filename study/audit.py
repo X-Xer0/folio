@@ -56,9 +56,11 @@ def upper_fpr(k,n,alpha=.05):
 
 def make_view(blocks):
     offsets={}
+    excluded={}
     text=''
     uncertain=False
     for i,(kind,body) in enumerate(blocks):
+        if kind not in ('body','translated'): excluded[i]=kind
         if kind in ('quote','disclosure','references','boilerplate'): continue
         if kind not in ('body','translated'):
             uncertain=True
@@ -66,4 +68,23 @@ def make_view(blocks):
         if text: text+='\n'
         offsets[i]=(len(text),len(text)+len(body))
         text+=body
-    return dict(text=text,offsets=offsets,eligible=not uncertain and len(text.split())>=1000)
+    status='abstain' if uncertain else ('eligible' if len(text.split())>=1000 else 'short')
+    return dict(text=text,offsets=offsets,eligible=status=='eligible',status=status,excluded=excluded)
+
+def partition_check(partitions,links):
+    groups,issues=audit_families(dict.fromkeys(partitions,True),links,partitions)
+    if issues: raise ValueError(f'Unsafe source split: {issues}')
+    return groups
+
+def verify_source(path,manifest):
+    import hashlib
+    from pathlib import Path
+    p=Path(path)
+    digest=manifest.get('sha256',{}).get(p.name)
+    if (not digest or manifest.get('scope')!='arxiv' or manifest.get('training') is not True
+        or manifest.get('metadata_redistribution') is not True
+        or manifest.get('metadata_license')!='CC0' or manifest.get('variant_license')!='CC-BY-4.0'):
+        raise ValueError('Missing or incompatible source permission')
+    with p.open('rb') as f:
+        if hashlib.file_digest(f,'sha256').hexdigest()!=digest:
+            raise ValueError('Source checksum mismatch')

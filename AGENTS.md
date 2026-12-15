@@ -1,6 +1,6 @@
 # Working agreement for this research directory
 
-Read [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) and [the task queue](agents/queue.csv) before accepting a task. The latest explicit owner instruction sets the scope. This snapshot records **research and setup only**. The current owner request reserves implementation for a later turn. A future explicit build request can release the relevant tasks. Reading a plan is not permission to execute it.
+Read [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) and [the task queue](agents/queue.csv) before accepting a task. The latest explicit owner instruction sets the scope. The owner authorized execution on 15 December. The local research version is implemented. [Release notes](RELEASE.md) supersede prior setup-only guidance. Treat the original queue as a planning snapshot. Human clearances and sealed replication remain outstanding. Do not upload, publish or spend money without authorization.
 
 ## Updated scope
 

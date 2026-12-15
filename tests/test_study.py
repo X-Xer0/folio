@@ -32,3 +32,13 @@ class Study(unittest.TestCase):
   self.assertEqual(make_view([('disclosure','X')])['text'],'')
  def test_unreliable_order(self):
   self.assertFalse(make_view([('unknown','x '*1200)])['eligible'])
+ def test_abstain(self):
+  v=make_view([('body','x '*1200),('unknown','unclear')])
+  self.assertEqual(v['status'],'abstain')
+  self.assertEqual(v['excluded'][1],'unknown')
+ def test_unverified(self):
+  from study.audit import verify_source
+  with self.assertRaises(ValueError): verify_source('bad',{})
+ def test_linked_split(self):
+  from study.audit import partition_check
+  with self.assertRaises(ValueError): partition_check({'a':'train','b':'test'},[('a','b')])

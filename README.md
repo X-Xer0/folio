@@ -1,8 +1,12 @@
-# AI use and plagiarism in research papers
+# Folio · Offline manuscript review
+
+**15 December 2026** • Open the bundled Folio.html in your browser. See [results and instructions](RELEASE.md) for limits, tests and rebuilding. Source is in app and study. No paid services are needed.
+
+## Original research archive
 
 **Research workspace • 14 December 2026 • Research and setup only**
 
-[Read the main study](RESEARCH.md) first. It explains what leading detectors measure, where the evidence breaks down and what would establish a better result in medicine and AI. The revised project has two independent questions. Can it find traceable AI drafting, and can it locate earlier sources of unattributed reuse? Use only free, openly reusable data. Commercial results inform comparison and impose no service dependency. There is no detector, experiment result or deployment in this directory.
+[Read the main study](RESEARCH.md) first. It explains what leading detectors measure, where the evidence breaks down and what would establish a better result in medicine and AI. The revised project has two independent questions. Can it find traceable AI drafting, and can it locate earlier sources of unattributed reuse? Use only free, openly reusable data. Commercial results inform comparison and impose no service dependency. The following documents describe the pre-implementation design.
 
 ## Find the evidence
 

@@ -5,7 +5,7 @@ app=root/'app'
 modules=root/'node_modules'
 def b64(name):
  return base64.b64encode((modules/'pdfjs-dist/build'/name).read_bytes()).decode()
-notices='\n'.join((modules/p).read_text() for p in ['pdfjs-dist/LICENSE','jszip/LICENSE.markdown'])
+notices='\n'.join((modules/p).read_text() for p in ['pdfjs-dist/LICENSE','jszip/LICENSE.markdown','pako/LICENSE'])
 data=dict(pdfModule=b64('pdf.min.mjs'),pdfWorker=b64('pdf.worker.min.mjs'),notices=notices)
 for key in ['library','model']:
  data[key]=json.loads((app/(key+'.json')).read_text())

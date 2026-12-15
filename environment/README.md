@@ -1,6 +1,6 @@
 # Research environment
 
-The supplied working directory is a local Git snapshot. No remote was set. The portable archive excludes Git metadata, virtual environments and caches. The environment is intentionally limited to Markdown and PDF reading. No machine-learning, manuscript ingestion, vendor integration or serving code is supplied.
+The supplied working directory is a local Git snapshot. No remote was set. The portable archive excludes Git metadata, virtual environments and caches. The environment is intentionally limited to Markdown and PDF reading. The browser package and optional training environment are documented in [the release notes](../RELEASE.md).
 
 **Verified host configuration** • Linux, Git 2.56.1, uv 0.13.15 and CPython 3.14.10. The locked research packages are markdown-it-py, mdurl and pypdf. Python 3.12 to 3.14 is allowed. The lockfile fixes resolved versions and hashes. For this workspace the isolated environment lives in the sibling scratch area, outside the published directory.
 

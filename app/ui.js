@@ -91,17 +91,27 @@ $('run').onclick=()=>{
    report={edition:'Folio 0.1',date:new Date().toISOString(),limits:'Experimental writing signal. Lexical overlap only. Verify source, quotation and chronology manually. No authorship or plagiarism verdict.',library:'arXiv subset L01 + local files',added:extra.map(x=>x[0]),offsets:'UTF-16, end exclusive',...r}
    $('ai').textContent=r.writing.status
    $('aid').textContent=r.writing.count+' English word tokens examined. '+(r.writing.score===undefined?'Paste an English abstract of 90–350 words to test the classifier.':'Experimental style signal only. Edits can be missed and original writing can trigger a signal.')
-   $('reuse').textContent=r.coverage.toFixed(1)+'% word overlap'
-   $('rd').textContent=r.matchedWords+' of '+r.words+' words matched. Verify attribution and prior versions. Sources outside this library may be missed.'
+   $('reuse').textContent=(r.incomplete?'Partial · ':'')+r.coverage.toFixed(1)+'% word overlap'
+   $('rd').textContent=(r.incomplete?'Comparison limit reached. Matches may be missing. ':'')+r.matchedWords+' of '+r.words+' words matched. Verify attribution and prior versions. Sources outside this library may be missed.'
    $('state').textContent='Reviewed'
    $('details').hidden=false
    $('hits').textContent='Source evidence · '+r.matches.length
    $('output').replaceChildren()
-   if(!r.matches.length)node($('output'),'p','No qualifying word runs in this library. Paraphrases and translations can escape detection.')
+   if(r.passages.length){
+    const section=node($('output'),'details','')
+    section.open=true
+    node(section,'summary','Explore manuscript writing · '+r.passages.length+' passages')
+    node(section,'p','Exploratory only. This abstract model is unvalidated on body prose. More passages increase false alarms. No paper-level AI verdict.')
+    for(const [i,w] of r.passages.entries()){
+     const el=node(section,'button',(i+1)+' · '+w.status)
+     el.onclick=()=>{$('paper').focus();$('paper').setSelectionRange(w.start,w.stop)}
+    }
+   }
+   if(!r.matches.length&&!r.incomplete)node($('output'),'p','No qualifying word runs in this library. Paraphrases and translations can escape detection.')
    if(r.matches.length>50)node($('output'),'p','Showing 50 longest matches. Save JSON for the complete list.')
    for(const m of r.matches.slice(0,50)){
     const a=node($('output'),'article','')
-    const h=node(a,'h3',m.total+' matched words · ')
+    const h=node(a,'h3',m.total+' matched words · '+m.method+' · ')
     const title=node(h,m.url?'a':'span',m.name)
     if(m.url){title.href=m.url;title.target='_blank';title.rel='noopener noreferrer'}
     node(a,'small',m.credited?'Nearby citation or quote marker. Verify manually.':'No nearby citation marker recognized. Check context.')
