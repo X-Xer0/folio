@@ -31,3 +31,6 @@ models/
 credentials/
 scratch/
 .DS_Store
+
+node_modules/
+Folio.html

@@ -1,0 +1,69 @@
+"""Study controls independent of manuscript text and detector scores."""
+import math
+
+def audit_families(records, links, partitions):
+    parent = {x:x for x in records}
+    def root(x):
+        while parent[x]!=x:
+            parent[x]=parent[parent[x]]
+            x=parent[x]
+        return x
+    for a,b in links:
+        if a not in records or b not in records:
+            raise ValueError('unknown version')
+        lo,hi=sorted((root(a),root(b)))
+        parent[hi]=lo
+    problems=set()
+    groups={}
+    for x in records:
+        if records[x] is not True:
+            problems.add('rights')
+        if not partitions.get(x):
+            problems.add('unassigned')
+        if groups.setdefault(root(x), partitions.get(x))!=partitions.get(x):
+            problems.add('split')
+    return {x:root(x) for x in records}, problems
+
+def map_interval(low,high,cutoff):
+    if high<low: raise ValueError('invalid range')
+    return 'signal' if low>=cutoff else 'no signal' if high<cutoff else 'indeterminate'
+
+def summarize(rows):
+    """One positive cell. Every eligible paper stays in the denominator."""
+    seen=set()
+    hits=decided=0
+    for family,out in rows:
+        if family in seen or out not in ('signal','no signal','abstain','failure'):
+            raise ValueError('duplicate family or unknown outcome')
+        seen.add(family)
+        hits+=out=='signal'
+        decided+=out in ('signal','no signal')
+    return (hits/len(seen),decided/len(seen)) if seen else (None,None)
+
+def upper_fpr(k,n,alpha=.05):
+    if not 0<=k<=n or not 0<alpha<1: raise ValueError('invalid count or alpha')
+    if not n: return None
+    if k==n: return 1.
+    if not k: return -math.expm1(math.log(alpha)/n)
+    a,b=0.,1.
+    logs=[math.lgamma(n+1)-math.lgamma(i+1)-math.lgamma(n-i+1) for i in range(k+1)]
+    for _ in range(52):
+        p=(a+b)/2
+        cdf=sum(math.exp(log+i*math.log(p)+(n-i)*math.log1p(-p)) for i,log in enumerate(logs))
+        if cdf>alpha: a=p
+        else: b=p
+    return b
+
+def make_view(blocks):
+    offsets={}
+    text=''
+    uncertain=False
+    for i,(kind,body) in enumerate(blocks):
+        if kind in ('quote','disclosure','references','boilerplate'): continue
+        if kind not in ('body','translated'):
+            uncertain=True
+            continue
+        if text: text+='\n'
+        offsets[i]=(len(text),len(text)+len(body))
+        text+=body
+    return dict(text=text,offsets=offsets,eligible=not uncertain and len(text.split())>=1000)

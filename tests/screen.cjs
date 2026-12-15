@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict')
+const {scan}=require('../app/screen.js')
+const phrase='a recurring observation from this series concerned the relationship between laboratory measurements and changes in the timing of follow up visits'
+const sources=[['alpha',phrase,''],['beta','unrelated dog cat','']]
+let r=scan(phrase,sources)
+assert.equal(r.matches[0].name,'alpha')
+assert.equal(r.coverage,100)
+assert.equal(r.writing.status,'Insufficient prose')
+assert.equal(scan('nothing alike at all',sources).matches.length,0)
+assert.equal(scan('References\n'+phrase,sources).matches.length,0)
+assert.equal(scan('“'+phrase+'” [1]',sources).matches[0].credited,true)
+assert.equal(scan(phrase+' '+phrase,sources).coverage,100)
+assert.equal(scan('a recurring observation from this series concerned the association between laboratory measurements and changes in the timing of follow up visits',sources).matches[0].name,'alpha')
+console.log('source checks passed')
+const {abstract}=require('../app/screen.js')
+assert.equal(abstract('Title\nAbstract\nFirst sentence.\n1. Introduction\nbody'),'First sentence.')
+assert.equal(abstract('Abstract: This is a test.\nKeywords: one'),'This is a test.')
