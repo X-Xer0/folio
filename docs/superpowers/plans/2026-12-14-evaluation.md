@@ -1,5 +1,7 @@
 # Evaluation infrastructure implementation plan
 
+> Historical plan from 14 December 2026. See the [v0.2 status](../../../RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+
 > **For agentic workers** • Future work only. After owner authorization use the executing-plans skill if available, one task at a time. This proposal contains no implementation. Stop at each human decision in the queue.
 
 **Goal** • Establish that evaluation will preserve blinding, family independence, eligibility, masking and the correct operating unit before any detector is considered.

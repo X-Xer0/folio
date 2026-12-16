@@ -1,5 +1,7 @@
 # AI use and plagiarism in medical and AI research papers
 
+> Historical plan from 14 December 2026. See the [v0.2 status](RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+
 **Research synthesis and proposed study • 14 December 2026**
 
 ## The decision
@@ -106,13 +108,13 @@ These results are vendor-reported. Some nominal false-positive figures are **low
 
 ### Recommended experiment sequence
 
-**Start with the failure modes.** [RAID](https://arxiv.org/abs/2405.07940) spans over six million generations and variation in models, domains, transformations and decoding. [DeBERTa-ConPara](https://aclanthology.org/2026.aacl-long.82.pdf) reports 96.57% sensitivity at 1% FPR on the RAID hidden test. Its normalization gains concentrated in two perturbation types. Test controlled normalization with raw and normalized views while preserving scientific symbols and offsets. A leaderboard win could reflect protection against one formatting change.
+**Start with the failure modes.** [RAID](https://arxiv.org/abs/2405.07940) spans over six million generations and variation in models, domains, transformations and decoding. [DeBERTa-ConPara](https://aclanthology.org/2026.aacl-long.82.pdf) reports 96.57% sensitivity at 1% FPR on the RAID hidden test. Training includes the RAID training partition. Its normalization gains concentrated in two perturbation types. Test controlled normalization with raw and normalized views while preserving scientific symbols and offsets. A leaderboard win could reflect protection against one formatting change.
 
 **Make the paired-control study the main scientific contribution.** For each development source, include a human editor, a conventional spelling tool, generative polishing, translation, a draft from notes and two rounds of revision by actual authors. Match content and format. The [ARB preprint](https://arxiv.org/abs/2607.29539) reports Binoculars recall of 93.5% on direct generation and 15.1% on model-rewritten human text at 1% FPR. The interpretation depends on the desired target. [OpAI-Bench](https://arxiv.org/abs/2606.06481) finds intermediate revisions can be harder than either endpoint. A monotone mapping from edit strength to probability is unsafe to assume.
 
 **Measure where an improvement originates.** Compare a pooled encoder to domain-specific adaptation, add section type, add hard editing controls, add a separate probability feature, then compare calibrated pooling with the best individual system. Keep examples, held-out split, compute allowance and alert budget fixed. Repeat with length-only, topic-only and layout-only probes. Remove a feature if its apparent gain disappears under matched sources or unseen publisher layouts. A generalized classifier should survive an ablation in which citations, identifiers, formatting, dates and acknowledgments disappear.
 
-**Make future generators part of the benchmark.** A [2026 preprint on 4,000 PNAS abstracts](https://arxiv.org/html/2610.11599v1) examined 23 versions. With same-version training, median sensitivity was 99.9% at 1% calibrated FPR. With only earlier vendor versions, two transitions produced just 26.6% and 3.8%. Most other transitions were much easier. Test rolling dates, unopened model families and the reverse problem of missing older drafts after retraining. Freeze one version before the next release arrives. Restrict claims to the interval actually observed.
+**Make future generators part of the benchmark.** A [2026 preprint on 4,000 PNAS abstracts](https://arxiv.org/html/2610.11599v1) examined 23 versions. With same-version training, median sensitivity was 99.9% at 1% calibrated FPR. With only earlier vendor versions, the transitions to GPT-5 and Muse-Glimmer produced just 26.6% and 3.8%. Most other transitions were much easier. Test rolling dates, unopened model families and the reverse problem of missing older drafts after retraining. Freeze one version before the next release arrives. Restrict claims to the interval actually observed.
 
 ### The fairness question is empirical
 

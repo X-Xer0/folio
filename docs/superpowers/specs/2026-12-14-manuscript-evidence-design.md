@@ -1,5 +1,7 @@
 # Research proposal for assessing AI contributions and unattributed reuse
 
+> Historical plan from 14 December 2026. See the [v0.2 status](../../../RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+
 **Status** • Candidate design for later review, 14 December 2026. Only research and environment preparation have been requested. No implementation decision or performance claim is implied.
 
 ## What the first study should decide

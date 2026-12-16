@@ -6,7 +6,7 @@ function performanceTable(){
 }
 function showMetrics(){
  const [h,g,,,t,m,a]=performanceTable()
- $('tradeoff').textContent='Signals in development tests · '+g.signals+'/'+g.total+' generated abstracts, '+h.signals+'/'+h.total+' historical originals and '+a.signals+'/'+a.total+' synthetic medical passages. '+(a.signals<10?'Weak medical detection.':'Small medical sample.')
+ $('tradeoff').textContent='Whole-abstract signals in development tests · '+g.signals+'/'+g.total+' generated abstracts, '+h.signals+'/'+h.total+' historical originals and '+a.signals+'/'+a.total+' synthetic medical passages. '+(a.signals<10?'Weak medical detection.':'Small medical sample.')
  const el=$('metrics')
  el.replaceChildren()
  node(el,'b',$('profile').selectedOptions[0].text+' · retrospective benchmark')
@@ -20,7 +20,7 @@ function showMetrics(){
  const cell=k=>metrics.find(r=>r.task===k)
  const mixed=Number(cell('mixed GPT').signals)+Number(cell('mixed other').signals)
  const either=cell('either historical')
- node(el,'p','Experimental window check · '+mixed+'/174 artificial mixtures flagged. One hundred central words were replaced with generated text. This is a post-hoc test. In historical controls, either check signaled on '+either.signals+'/'+either.total+' inputs ('+either.scored+' scored).')
+ node(el,'p','Experimental window check · '+mixed+'/'+(Number(cell('mixed GPT').total)+Number(cell('mixed other').total))+' artificial mixtures flagged. One hundred central words were replaced with generated text. This is a post-hoc test. In historical controls, either check signaled on '+either.signals+'/'+either.total+' inputs ('+either.scored+' scored).')
  node(el,'p','Scored historical arXiv controls · one-sided 95% upper flag bound '+(100*h.family_any_upper95).toFixed(2)+'%. The proposed 0.1% ceiling is unverified. Medical results use short passages. A low score cannot rule out AI use.')
 }
 $('profile').onchange=refresh

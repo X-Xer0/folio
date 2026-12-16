@@ -1,5 +1,7 @@
 # Start one small task
 
+> Historical plan from 14 December 2026. See the [v0.2 status](../RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+
 For an evidence update, choose the current model audit or the open plagiarism data review. Use the evaluation worker block only with a later explicit build instruction. The queue is a roadmap. No scheduled automation or background workers are active.
 
 ### Current model audit first
@@ -12,7 +14,7 @@ For an evidence update, choose the current model audit or the open plagiarism da
 
 ### Commercial evidence worker
 
-> Read AGENTS.md and locate R1 in agents/queue.csv. Recheck the official sources behind V01–V18 for changes since the recorded date. Write the proposed changes to agents/notes/R1.md with dated links, exact release identifiers, input restrictions, scoring units and uncertainties. If nothing changed record what you checked. Do not contact vendors, spend money, run detectors or use manuscripts. Stop after a self-check and the handoff.
+> Read AGENTS.md and locate R1 in agents/queue.csv. Recheck the official sources behind V01–V32 for changes since the recorded date. Write the proposed changes to agents/notes/R1.md with dated links, exact release identifiers, input restrictions, scoring units and uncertainties. If nothing changed record what you checked. Do not contact vendors, spend money, run detectors or use manuscripts. Stop after a self-check and the handoff.
 
 ### Evaluation worker for a later authorized phase
 

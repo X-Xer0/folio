@@ -1,8 +1,12 @@
 'use strict';
 // All offsets refer to the pasted text. No manuscript or source crosses the network.
 const tokens=s=>Array.from(s.matchAll(/[\p{L}\p{N}]+/gu),m=>({v:m[0].toLowerCase(),start:m.index,end:m.index+m[0].length}))
+function mask(text){
+ const blank=s=>s.replace(/[^\r\n]/g,' ')
+ return text.replace(/“[^”]*”|"[^"]*"/g,blank).replace(/^[ \t]*>.*$/gm,blank)
+}
 function prepare(text){
- const clean=text.replace(/“[^”]*”|"[^"]*"/g,' ').replace(/^\s*>.*$/gm,' ')
+ const clean=mask(text)
  const words=clean.toLowerCase().match(/[a-z]+/g)||[]
  const count=words.length
  if(count<90 || count<tokens(clean).length*.65)return {status:'Insufficient prose',count}
@@ -64,10 +68,8 @@ function scan(text,records,model){
   }
   if(budget<=0)incomplete=true
   hits.sort((a,b)=>a.j-b.j||b.k-a.k)
-  let end=-1
   for(let h=0;h<hits.length;h++){
    const {i,j,k}=hits[h]
-   if(j<end)continue
    let x=i+k,y=j+k,total=k,spans=[[j,y]]
    for(let l=h+1;l<hits.length&&hits[l].j<=y+8;l++){
     const r=hits[l]
@@ -80,7 +82,6 @@ function scan(text,records,model){
     const unique=new Set(spans.map(([u])=>words.slice(u,u+3).map(t=>t.v).join(' ')))
     if(total<18||unique.size<4||total/Math.max(x-i,y-j)<.55)continue
    }
-   end=y
    const fresh=[]
    for(const [u,v] of spans){
     let first=null
@@ -118,7 +119,7 @@ if(typeof module!=='undefined')module.exports.abstract=abstract
 function explore(body,model){
  const ends=/^\s*(?:1\.?\s+)?introduction\b[^\S\n]*/im.exec(body)
  const start=ends?ends.index+ends[0].length:0
- const clean=body.replace(/“[^”]*”|"[^"]*"|^[ \t]*>.*$/gm,x=>' '.repeat(x.length))
+ const clean=mask(body)
  const words=tokens(clean.slice(start))
  if(!model||(!ends&&words.length<=350))return []
  const windows=[]
@@ -200,7 +201,7 @@ if(typeof module!=='undefined')Object.assign(module.exports,{rankSources,citatio
 function peak(text,model){
  const prep=prepare(text)
  if(!prep.words||prep.count<180)return null
- const clean=text.replace(/“[^”]*”|"[^"]*"|^[ \t]*>.*$/gm,m=>' '.repeat(m.length))
+ const clean=mask(text)
  const words=Array.from(clean.matchAll(/[a-z]+/gi))
  if(words.length<180)return null
  let best=null

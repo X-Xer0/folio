@@ -1,5 +1,7 @@
 # A pilot that can disprove the idea early
 
+> Historical plan from 14 December 2026. See the [v0.2 status](../RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+
 **Open-only scope** • The allocation is a planning ceiling. Use existing reusable cases or, after authorization, permitted open-model transformations of licensed works. Leave unavailable histories empty. Treat prospective recruitment and service estimates below as feasibility context. Do not purchase access or send text to vendors. There is a [separate reuse pilot](plagiarism.md). Shared source families must keep the same split across both studies.
 
 **Research proposal only.** These are planned allocations and comparisons. No source papers have been acquired or created. The aim is to learn whether reference labels, authorized comparators and low-burden evaluation are feasible. Define the evaluation before selecting a detector.

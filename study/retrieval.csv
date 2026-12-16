@@ -1,0 +1,3 @@
+task,selection,pool,queries,overlap_recovery,top1,top10,top100
+paraphrase,first40uniqueLastSample,1542,16,14,16,16,16
+roundtrip,first40uniqueLastSample,1542,40,39,40,40,40

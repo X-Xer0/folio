@@ -1,6 +1,6 @@
 # Working agreement for this research directory
 
-Read [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) and [the task queue](agents/queue.csv) before accepting a task. The latest explicit owner instruction sets the scope. The owner authorized execution on 15 December. The local research version is implemented. [Release notes](RELEASE.md) supersede prior setup-only guidance. Treat the original queue as a planning snapshot. Human clearances and sealed replication remain outstanding. Do not upload, publish or spend money without authorization.
+Read [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) and [the task queue](agents/queue.csv) before accepting a task. The latest explicit owner instruction sets the scope. The owner authorized execution on 15 December. The local research version is implemented. [Release notes](RELEASE.md) supersede prior setup-only guidance. The queue marks baseline code separately from unperformed human, rights and confirmation gates. The documentation archive is historical. Do not recreate B1–B3. Start from the release report. Human clearances and sealed replication remain outstanding. Do not upload, publish or spend money without authorization.
 
 ## Updated scope
 

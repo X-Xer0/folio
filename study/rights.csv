@@ -1,0 +1,4 @@
+source,role,license_basis,scope_in_release,checks_and_gaps
+L01,training,CC BY 4.0 labels and variants,arXiv source IDs and model assets only,Manifest sha256 and scope check. Original rights on other collections excluded.
+L02,source index,CC0 arXiv descriptive metadata,abstracts and record links,Verify origin on refresh. No full papers.
+L03,external evaluation,CC BY-SA 4.0 collection,aggregate measures only,Public JSONL hashes. Original human rows include BY 4.0 and 3.0 and 3.0 IGO. Generated rows rely on the collection notice.

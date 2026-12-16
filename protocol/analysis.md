@@ -1,5 +1,7 @@
 # Statistical analysis plan for a future blinded comparison
 
+> Historical plan from 14 December 2026. See the [v0.2 status](../RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+
 **Scope update** • The active approach uses free, reusable data and local open baselines. Compare a frozen lexical baseline, one open probability method and an open supervised candidate when eligible. Select the strongest comparator on development data before a blinded comparison. The five-engine comparison and its error allocation below describe a conditional future claim. No private data or vendor access is authorized. The original figures remain design examples. A superiority claim about commercial products requires matched public evidence. Recalculate the test family for any other panel.
 
 The comparative floors below do not achieve the [zero-miss objective](../evidence/frontier.md). Report failure to meet that objective for any supported miss. Also measure the [independent plagiarism task and combined false referrals](plagiarism.md). Do not transfer the original four-cell confidence calculation to the expanded set of hypotheses.

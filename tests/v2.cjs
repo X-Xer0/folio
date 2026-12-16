@@ -32,3 +32,7 @@ const span=peak(text(280),model)
 assert.equal(span.words,100)
 assert.equal(text(280).slice(span.start,span.stop).split(' ').length,100)
 assert.equal(peak('“'+text(280)+'”',model),null)
+const loop='one two three four five six seven eight one'
+assert.equal(scan(loop+loop.slice(3),[['loop',loop,'']]).matchedWords,17)
+const quoted='> “quoted\n'+text(200)+'”\n'
+assert(peak(quoted+text(210),model).start>=quoted.length)
