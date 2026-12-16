@@ -41,4 +41,4 @@ class Study(unittest.TestCase):
   with self.assertRaises(ValueError): verify_source('bad',{})
  def test_linked_split(self):
   from study.audit import partition_check
-  with self.assertRaises(ValueError): partition_check({'a':'train','b':'test'},[('a','b')])
+  with self.assertRaises(ValueError): partition_check({'a':'train','b':'test'},[('a','b')],{'a':True,'b':True})

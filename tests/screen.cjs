@@ -15,7 +15,7 @@ console.log('source checks passed')
 const {abstract}=require('../app/screen.js')
 assert.equal(abstract('Title\nAbstract\nFirst sentence.\n1. Introduction\nbody'),'First sentence.')
 assert.equal(abstract('Abstract: This is a test.\nKeywords: one'),'This is a test.')
-const model=require('../app/model.json'),example=require('../app/library.json')[12][1]
+const model=require('../app/model.json'),example=require('../app/library.json').find(r=>r[0].includes('2005.11045'))[1]
 const long=scan('Title\nAbstract\n'+example+'\nIntroduction\n'+(example+'\n').repeat(4),[],model)
 assert.equal(long.writing.count,294)
 assert(long.passages.length>2)

@@ -1,7 +1,7 @@
 // Evaluate the shipped JS scorer, including abstentions.
 const fs=require('fs'),path=require('path')
-const model=require('../app/model.json'), library=require('../app/library.json')
-const {writingScore,scan}=require('../app/screen.js')
+const model=require('../../app/model.json'), library=require('../../app/library.json')
+const {writingScore,scan}=require('../../app/screen.js')
 const read=(file)=>fs.readFileSync(path.join(process.argv[2],file),'utf8')
 const rows=JSON.parse(read('evaluation.json')), metrics=new Map()
 function check(group,result){

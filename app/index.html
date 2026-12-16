@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' blob:;worker-src blob:;img-src data: blob:;font-src data: blob:;connect-src 'none';base-uri 'none';form-action 'none'">
-<title>Folio · Manuscript review</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';object-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' blob:;worker-src blob:;img-src data: blob:;font-src data: blob:;connect-src 'none';base-uri 'none';form-action 'none'">
+<title>Folio 0.2 · Abstract and source review</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163b34;font:15px/1.52 system-ui,sans-serif}
 header,main,footer{margin:auto;width:min(1160px,92%)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -22,29 +22,39 @@ footer{margin-top:26px;padding:18px 0 35px;border-top:1px solid #c7cfc6;color:#5
 dialog{color:#163b34;width:min(640px,92vw);border:none;border-radius:15px;padding:27px;max-height:85vh}dialog::backdrop{background:#10282088}dialog p{margin:13px 0}
 @media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:38px}.intro{padding:28px 0}.panel{padding:17px}nav{gap:6px}nav small{display:none}.btn,button{font-size:13px;padding:10px}}
 @media print{button,nav,.lib,.intro,.btn,footer,#editor{display:none!important}.grid{display:block}.evidence *,.evidence .block strong{color:black!important}.evidence{background:white}.panel{box-shadow:none}article{break-inside:avoid}}
+
+select{max-width:100%;padding:8px 12px;border-radius:6px;border:1px solid #b4c1b9;background:#fff;color:#15473c;font:600 14px system-ui}
+.mode{margin-top:12px;padding:13px 0;border-top:1px solid #dde3df}
+.mode small{display:block;max-width:100%}
+#metrics{overflow:auto}table{border-collapse:collapse;font-size:13px;width:100%}td,th{text-align:left;padding:7px;border-bottom:1px solid #ced9d2}#progress{accent-color:#145344}mark{background:#f9e7ae;color:#283e32}
+@media print{.evidence .block p,.evidence .block .tag{color:black!important}}
 </style></head><body>
-<header><div class="logo"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M2 8h11q6 0 6 6v22Q14 30 2 30" fill="#266d58"/><path d="M21 14Q25 8 36 8v22q-11 0-15 6" fill="#103e35"/><path d="M19 11Q20 1 31 1Q30 9 19 11" fill="#bd7c36"/></svg>Folio</div><nav><small>● &nbsp; Offline workspace</small><button class="link" id="about">Methods &amp; limits</button></nav></header>
-<main><div class="intro"><h1>Manuscript review</h1><p>Check writing patterns and trace matching passages to their sources.</p></div>
+<header><div class="logo"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M2 8h11q6 0 6 6v22Q14 30 2 30" fill="#266d58"/><path d="M21 14Q25 8 36 8v22q-11 0-15 6" fill="#103e35"/><path d="M19 11Q20 1 31 1Q30 9 19 11" fill="#bd7c36"/></svg>Folio</div><nav><small>● &nbsp; Offline workspace · v0.2</small><button class="link" id="about">Methods &amp; limits</button></nav></header>
+<main><div class="intro"><h1>Abstract &amp; source review</h1><p>Explore abstract style, locate shared text and check numbered references. Research use only.</p></div>
 <div class="grid"><section class="panel" id="editor">
 <div class="row"><h2>Paper text</h2><div><button class="link" id="example">Try example</button> <button id="upload">↑ Import paper</button></div></div>
 <input hidden id="file" type="file" accept=".txt,.pdf,.docx,.md">
 <textarea id="paper" spellcheck="false" aria-label="Paper text" placeholder="Paste an English abstract or manuscript here…"></textarea>
 <div class="row"><small id="words">0 words</small><button class="link" id="clear">Clear paper</button></div>
-<div class="footrow row"><small>TXT, PDF or DOCX · 10 MB per file</small><button id="run" class="primary" disabled>Review paper &nbsp; →</button></div>
-<div id="msg" role="status"></div>
+<div class="row mode"><label for="profile">Abstract screening</label>
+<select id="profile"><option value="strict">Conservative</option><option value="sensitive">Higher sensitivity</option></select>
+<small id="tradeoff"></small></div><div class="footrow row"><small>TXT, PDF or DOCX · 10 MB per file · 250k characters</small><button id="cancel" hidden>Cancel</button><button id="run" class="primary" disabled>Review paper &nbsp; →</button></div>
+<progress id="progress" style="width:100%" hidden></progress><div id="msg" role="status"></div>
 </section>
 <div class="side">
 <section class="panel evidence" aria-live="polite"><div class="row"><h2>Findings</h2><span class="tag" id="state">Ready</span></div>
-<div class="block"><span class="tag">01 &nbsp; AI writing · Abstract</span><strong id="ai">Awaiting text</strong><p id="aid">Experimental screen for English abstracts of 90–350 words. Body passages are exploratory.</p></div>
-<div class="block"><span class="tag">02 &nbsp; Source overlap</span><strong id="reuse">Awaiting text</strong><p id="rd">Checks the manuscript for matching word sequences. A match alone cannot establish plagiarism.</p></div></section>
+<div class="block"><span class="tag">01 &nbsp; Abstract style</span><strong id="ai">Awaiting text</strong><p id="aid">Experimental screen for English abstracts of 90–350 words. Body passages are exploratory.</p><p id="peak" style="margin-top:9px"></p></div>
+<div class="block"><span class="tag">02 &nbsp; Source overlap</span><strong id="reuse">Awaiting text</strong><p id="rd">Checks the manuscript for matching word sequences. A match alone cannot establish plagiarism.</p></div><div class="block"><span class="tag">03 &nbsp; Citation check</span><p id="citations"></p></div></section>
 <section class="panel lib"><div class="row"><h2>Source library</h2><span id="count" class="tag"></span></div><p id="library"></p>
 <input hidden id="source" type="file" accept=".txt,.md,.pdf,.docx" multiple><div class="row"><button id="add">＋ Add sources</button><button class="link" id="reset" hidden>Remove added</button></div></section></div></div>
 <section class="panel" id="details" hidden><div class="row"><h2 id="hits">Source evidence</h2><div><button id="export">Save JSON</button> <button id="print">Print report</button></div></div><div id="output"></div></section>
-</main><footer><span>Folio / Research edition 0.1</span><span>Processed on this device. No automatic authorship or originality verdict.</span></footer>
+</main><footer><span>Folio / Research edition 0.2</span><span>Processed on this device. No automatic authorship or originality verdict.</span></footer>
 <dialog id="info"><div class="row"><h2>Methods &amp; limits</h2><button id="close">Close</button></div>
-<p><b>Writing.</b> A local logistic classifier compares English word frequencies and two-word combinations with 25,477 historical or model-drafted arXiv abstracts. It looks at an identified abstract or a short input, omitting simple quoted strings. It cannot infer intent, a particular generator or how much AI was used. Check extracted text and exclude quotations, templates and examples manually.</p>
-<p>In held-out data, 1,807 of 2,141 generated abstracts triggered review. 310 were unscored. The model flagged 14 of 1,323 scored originals and 548 of 2,038 rewrites. On a separate small medical sample it flagged 21 of 29 synthetic paragraphs. These tests do not establish reliability for new models, clinical manuscripts or accusations.</p>
-<p><b>Overlap.</b> Exact runs of nine or more words or nearby runs of at least five words are compared with local sources. If those fail for a source, a second pass checks chains of three-word fragments with at least 18 matching words. Only distinct matched words count. A standalone References or Bibliography heading ends the search. Citation hints are approximate. Check chronology, prior versions and attribution. Translation, heavy paraphrase and sources outside this library can be missed.</p>
+<p><b>Writing.</b> A local logistic classifier compares English word frequencies and two-word combinations with historical or model-drafted arXiv abstracts. It looks at an identified abstract or a short input, omitting simple quoted strings. It cannot infer intent, a particular generator or how much AI was used. Check extracted text and exclude quotations, templates and examples manually.</p>
+<div id="metrics"></div>
+<p>GPT-labeled drafts were excluded from fitting. This is a retrospective experiment. Dataset model names are unverified. The tool cannot distinguish editing from substantive drafting, certify originality or support disciplinary decisions.</p>
+<p>Topic suggestions combine BM25 and latent semantic analysis trained on English arXiv abstracts. They cannot verify borrowing. Citation checks compare bracketed numbers against a numbered list. They cannot verify that a source exists or supports a claim.</p>
+<p><b>Overlap.</b> Exact runs of nine or more words or nearby runs of at least five words are compared with local sources. For every source, a second pass checks chains of three-word fragments with at least 18 matching words. Only distinct matched words count. A standalone References or Bibliography heading ends the search. Citation hints are approximate. Check chronology, prior versions and attribution. Translation, heavy paraphrase and sources outside this library can be missed.</p>
 <p>Use trusted files. Text extraction can miss columns, scans, notes and equations. Documents stay in memory until cleared or reloaded. Exports include excerpts. External links open only when selected.</p>
 <p><b>Credits.</b> <a href="https://huggingface.co/datasets/VoightKampffLabs/slop-detect-dataset-v6">VoightKampffLabs v6</a> (CC BY 4.0), arXiv abstract metadata (CC0), <a href="https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026">TextSight</a> (external evaluation only). PDF.js by Mozilla (Apache 2.0), JSZip (MIT). <button id="licenses" class="link">License notices</button></p></dialog>
 <script>/*INJECT*/</script></body></html>

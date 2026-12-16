@@ -1,0 +1,1 @@
+Historical counts only. Use Git revision ebd599d for the full original experiment. Scripts in this directory reference current assets and are kept solely for interpretation of previous result formats. Use the parent study scripts for the current release.

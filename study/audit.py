@@ -41,7 +41,7 @@ def summarize(rows):
     return (hits/len(seen),decided/len(seen)) if seen else (None,None)
 
 def upper_fpr(k,n,alpha=.05):
-    if not 0<=k<=n or not 0<alpha<1: raise ValueError('invalid count or alpha')
+    if type(k)!=int or type(n)!=int or not 0<=k<=n or not 0<alpha<1: raise ValueError('invalid count or alpha')
     if not n: return None
     if k==n: return 1.
     if not k: return -math.expm1(math.log(alpha)/n)
@@ -71,8 +71,9 @@ def make_view(blocks):
     status='abstain' if uncertain else ('eligible' if len(text.split())>=1000 else 'short')
     return dict(text=text,offsets=offsets,eligible=status=='eligible',status=status,excluded=excluded)
 
-def partition_check(partitions,links):
-    groups,issues=audit_families(dict.fromkeys(partitions,True),links,partitions)
+def partition_check(partitions,links,rights=None):
+    if rights is None or set(partitions)!=set(rights): raise ValueError('missing rights')
+    groups,issues=audit_families(rights,links,partitions)
     if issues: raise ValueError(f'Unsafe source split: {issues}')
     return groups
 
@@ -88,3 +89,25 @@ def verify_source(path,manifest):
     with p.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=digest:
             raise ValueError('Source checksum mismatch')
+
+def holdout(name):
+    return name.lower().startswith(('gpt-','openai/'))
+
+def near_links(originals):
+    """Min-hash blocking then exact five-word Jaccard. Approximate candidate recall."""
+    import re,zlib
+    candidates,docs,links={},{},[]
+    for doc,txt in originals:
+        words=re.findall(r'\w+',txt.lower())
+        keys={zlib.crc32(' '.join(words[i:i+5]).encode()) for i in range(len(words)-4)}
+        if len(keys)<8: continue
+        possible=set()
+        for k in sorted(keys)[:8]:
+            bucket=candidates.setdefault(k,[])
+            possible.update(bucket)
+            bucket.append(doc)
+        for other in sorted(possible):
+            b=docs[other]
+            if len(b&keys)>=.75*len(b|keys): links.append((other,doc))
+        docs[doc]=keys
+    return links

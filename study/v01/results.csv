@@ -1,0 +1,29 @@
+cohort,total,scored,signals
+arXiv historical,1542,1323,14
+AI fields historical,193,184,4
+arXiv generated,2141,1831,1807
+generated Qwen/Qwen3.8-27B,451,360,360
+arXiv roundtrip,2151,1844,116
+arXiv rewrite,2038,1716,548
+AI fields generated,220,209,206
+AI fields rewrite,210,196,60
+AI fields roundtrip,220,210,9
+generated claude-haiku-5-5,277,266,262
+generated claude-opus-5-5,3,3,3
+generated claude-sonnet-5-5,11,10,10
+generated deepseek-flash,286,243,233
+generated gemini-3.5-flash-lite,61,53,53
+generated gemini-3.6-flash,76,65,64
+generated gemini-3.7-flash,68,57,56
+generated gemini-3.8-flash,77,63,62
+generated google/gemini-2.5-flash-lite,45,42,40
+generated google/gemma-4-26B-A4B-it,143,123,123
+generated google/gemma-4-31B-it,133,120,120
+generated gpt-4o-mini,47,31,30
+generated gpt-5-mini,37,36,35
+generated gpt-6-luna,372,320,318
+generated gpt-6.1-sol,6,6,6
+generated gpt-6.1-terra,15,12,12
+generated x-ai/grok-4.3,33,21,20
+TextSight human,183,176,0
+TextSight ai,29,29,21

@@ -34,4 +34,10 @@ scratch/
 
 node_modules/
 Folio.html
-node_modules
+
+evaluation.json
+folio02-test.json
+*-decisions.csv
+decisions02*.csv
+reuse02-*.json
+*.png

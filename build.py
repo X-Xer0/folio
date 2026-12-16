@@ -1,17 +1,38 @@
+"""Install with npm ci --omit=optional --ignore-scripts. No network required for building."""
+import base64,csv,json,hashlib
 from pathlib import Path
-import json,base64,re
+
 root=Path(__file__).resolve().parent
 app=root/'app'
 modules=root/'node_modules'
+if not modules.is_dir() or modules.is_symlink():
+    raise RuntimeError('Install local dependencies with npm ci --ignore-scripts --omit=optional')
+def resource(name):
+    file=(modules/name).resolve()
+    if not file.is_relative_to(modules): raise ValueError('Unexpected dependency path')
+    return file.read_bytes()
 def b64(name):
- return base64.b64encode((modules/'pdfjs-dist/build'/name).read_bytes()).decode()
-notices='\n'.join((modules/p).read_text() for p in ['pdfjs-dist/LICENSE','jszip/LICENSE.markdown','pako/LICENSE'])
-data=dict(pdfModule=b64('pdf.min.mjs'),pdfWorker=b64('pdf.worker.min.mjs'),notices=notices)
-for key in ['library','model']:
- data[key]=json.loads((app/(key+'.json')).read_text())
-code=(modules/'jszip/dist/jszip.min.js').read_text()+'\n;\n'
+    return base64.b64encode(resource('pdfjs-dist/build/'+name)).decode()
+def js(value):
+    return json.dumps(value,ensure_ascii=True).replace('<','\\u003c')
+notices='\n'.join(resource(p).decode() for p in ['pdfjs-dist/LICENSE','jszip/LICENSE.markdown','pako/LICENSE'])
+engine=(app/'screen.js').read_text()
+data=dict(pdfModule=b64('pdf.min.mjs'),pdfWorker=b64('pdf.worker.min.mjs'),notices=notices,
+          workerCode=engine+'\n'+(app/'worker.js').read_text())
+for key in ['library','model','vectors']:
+    data[key]=json.loads((app/(key+'.json')).read_text())
+data['modelHash']=hashlib.sha256((app/'model.json').read_bytes()).hexdigest()
+data['peakLimits']=json.loads((app/'peak.json').read_text())
+data['peakResults']=list(csv.DictReader((root/'study/localize.csv').open()))
+data['studyMetrics']={}
+for profile,suffix in [('strict',''),('sensitive','-sensitive')]:
+    with (root/f'study/results{suffix}.csv').open() as src:
+        data['studyMetrics'][profile]=list(csv.DictReader(src))
+code=resource('jszip/dist/jszip.min.js').decode()+'\n;\n'
 for key,value in data.items():
- code+='const '+key+'='+json.dumps(value,ensure_ascii=True).replace('<','\\u003c')+';\n'
-code+=(app/'screen.js').read_text()+'\n'+(app/'ui.js').read_text()
-assert '</script' not in code.lower()
-(root/'Folio.html').write_text((app/'index.html').read_text().replace('/*INJECT*/',code))
+    code+='const '+key+'='+js(value)+';\n'
+code+=engine+'\n'+(app/'ui.js').read_text()
+tpl=(app/'index.html').read_text()
+if '</script' in code.lower() or tpl.count('/*INJECT*/')!=1:
+    raise ValueError('Invalid bundle or injection point')
+(root/'Folio.html').write_text(tpl.replace('/*INJECT*/',code))

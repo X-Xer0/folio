@@ -1,16 +1,33 @@
 {
- "collection":"https://huggingface.co/datasets/VoightKampffLabs/slop-detect-dataset-v6",
- "revision":"2cacb746dc7d2c7c7061142b06465ae291f057a9",
- "metadata_terms":"https://info.arxiv.org/help/api/tou.html",
- "scope":"arxiv",
- "metadata_license":"CC0",
- "variant_license":"CC-BY-4.0",
- "training":true,
- "metadata_redistribution":true,
- "links":[],
- "sha256":{
- "test.parquet":"0f973c24206b1d55bffc6ae53435eaae2d3ba45b1b618cf170ff528df8573bd7",
- "train.parquet":"0c141d721f8b446f931430303f508a71d27952c74aaa0ea810d2f8ce6714bd9a",
- "validation.parquet":"48027a6640c36988ceadce8b917aa758b3937ccfeacf48abf53f1e64053e4d48"
- }
+  "collection": "https://huggingface.co/datasets/VoightKampffLabs/slop-detect-dataset-v6",
+  "revision": "2cacb746dc7d2c7c7061142b06465ae291f057a9",
+  "metadata_terms": "https://info.arxiv.org/help/api/tou.html",
+  "scope": "arxiv",
+  "metadata_license": "CC0",
+  "variant_license": "CC-BY-4.0",
+  "training": true,
+  "metadata_redistribution": true,
+  "links": [],
+  "sha256": {
+    "test.parquet": "0f973c24206b1d55bffc6ae53435eaae2d3ba45b1b618cf170ff528df8573bd7",
+    "train.parquet": "0c141d721f8b446f931430303f508a71d27952c74aaa0ea810d2f8ce6714bd9a",
+    "validation.parquet": "48027a6640c36988ceadce8b917aa758b3937ccfeacf48abf53f1e64053e4d48"
+  },
+  "examples": {
+    "historical": "T4 proxy",
+    "generated": "controlled mirror",
+    "rewrite": "unadjudicated",
+    "roundtrip": "unadjudicated"
+  },
+  "medical": {
+    "training": false,
+    "redistribution": false,
+    "evaluation": true,
+    "collection": "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026",
+    "license": "CC-BY-SA-4.0",
+    "sha256": {
+      "human_pmc_ccby_nonanglophone.jsonl": "9a813ee0b1abc1c451eb27c7a42a27f77df587f7a4299df439f1ec39d3a3e395",
+      "ai_generated_2026-09-29.jsonl": "173df332cdc095f4f193e0d429efd9b9ff33a0e7c55f6281570fcee1fa91a93e"
+    }
+  }
 }
