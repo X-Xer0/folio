@@ -15,7 +15,7 @@ zipfile_path=out/'Folio-v0.2-source.zip'
 with zipfile.ZipFile(zipfile_path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
     for name in sorted(paths+['Folio.html']):
         p=Path(name)
-        if p.is_symlink() or not p.resolve().is_relative_to(root) or p.suffix not in {'.md','.csv','.js','.cjs','.py','.json','.html','.toml','.lock','.txt',''}:
+        if p.is_symlink() or not p.resolve().is_relative_to(root) or name!='docs/preview.png' and p.suffix not in {'.md','.yml','.csv','.js','.cjs','.py','.json','.html','.toml','.lock','.txt',''}:
             raise ValueError(name)
         info=zipfile.ZipInfo('Folio-v0.2/'+name)
         archive.writestr(info,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+app/library.json linguist-generated=true
+app/model.json linguist-generated=true
+app/vectors.json linguist-generated=true
