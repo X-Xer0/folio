@@ -2,11 +2,17 @@
 
 [![Build and test](https://github.com/X-Xer0/folio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/X-Xer0/folio/actions/workflows/checks.yml)
 
-**[Open Folio](https://x-xer0.github.io/folio/)** · Research preview v0.3 · [Writing model and limitations](PROSE.md) · [Abstract and source checks](RELEASE.md)
+**[Open the live app](https://x-xer0.github.io/folio/)** · [Latest release](https://github.com/X-Xer0/folio/releases/latest) · Research preview
 
 Folio reviews English paragraphs and manuscripts in your browser. **Check writing** scores passages for patterns associated with generated drafts. **Full review** adds abstract analysis, source matching, related papers and numbered citation checks.
 
-GitHub Pages serves the app. Folio processes your text and files on your device. No account or API key is required. For offline use, choose **Download offline app** in the footer and open the saved HTML file.
+Folio processes text and files on your device. No account or API key is required.
+
+## Downloads for v0.3.0
+
+- [Standalone HTML](https://github.com/X-Xer0/folio/releases/download/v0.3.0/Folio-v0.3.html) — Open the file in your browser to use Folio offline.
+- [Source ZIP](https://github.com/X-Xer0/folio/releases/download/v0.3.0/Folio-v0.3-source.zip) — Includes the source code and the ready-to-run `Folio.html`.
+- [SHA-256 checksums](https://github.com/X-Xer0/folio/releases/download/v0.3.0/Folio-v0.3-SHA256SUMS.txt) — Verify both downloads against the published hashes.
 
 > [!IMPORTANT]
 > A writing score can be wrong in either direction. It does not establish authorship, measure the share of AI-written words or justify a disciplinary decision. A source match can be legitimate. A search with no matches cannot certify originality.
@@ -37,7 +43,7 @@ The example uses [arXiv 2005.11045](https://arxiv.org/abs/2005.11045).
 | Related sources | BM25 and latent semantic analysis rank search leads independently of the overlap percentage. |
 | Citation consistency | Bracketed numbers are compared with a numbered bibliography. This cannot verify the existence or accuracy of citations. |
 
-The [v0.2 development results](RELEASE.md) report false alerts, abstentions and family-level uncertainty. The proposed 0.1% safety standard remains unverified. [Research archive](docs/research/) covers earlier studies and proposed validation.
+See the [v0.3 writing model and limitations](PROSE.md) and the [v0.2 abstract and source checks](RELEASE.md) for results, false alerts and abstentions. The proposed 0.1% safety standard remains unverified. [Research archive](docs/research/) covers earlier studies and proposed validation.
 
 ## Build from source
 
