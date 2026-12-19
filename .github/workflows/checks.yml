@@ -39,3 +39,28 @@ jobs:
           python package_release.py "$RUNNER_TEMP/folio"
           cd "$RUNNER_TEMP/folio"
           sha256sum --check Folio-v0.3-SHA256SUMS.txt
+      - name: Stage the verified standalone app
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          cp "$RUNNER_TEMP/folio/Folio-v0.3.html" "$RUNNER_TEMP/site/index.html"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: checks
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Folio
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

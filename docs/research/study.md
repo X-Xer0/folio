@@ -1,6 +1,6 @@
 # AI use and plagiarism in medical and AI research papers
 
-> Historical plan from 14 December 2026. See the [v0.2 status](RELEASE.md) for current implementation and validation. Do not treat these proposed steps as executed or as authorization.
+> Historical plan from 14 December 2026. See [writing results](../../PROSE.md) and [abstract and source checks](../../RELEASE.md) for implementation and limitations. Do not treat these proposed steps as executed or as authorization.
 
 **Research synthesis and proposed study • 14 December 2026**
 
@@ -12,10 +12,10 @@ Invest first in **two open benchmarks**. The first asks whether the latest model
 
 | Start here | What the evidence changes |
 |---|---|
-| [Current frontier tests](evidence/frontier.md) | In [SnapJudge Appendix F](https://arxiv.org/html/2610.21062v2#A6), Pangram 4 labeled only 21.1% of GPT-6 Astra and 21.9% of Claude Opus 5.5 extracted scientific prose passages as AI or mixed. These are small, controlled passage experiments. The newest releases need new tests. |
-| [Free model-output datasets](evidence/open-frontier.md) | The most practical initial cases are arXiv abstract variants. The available biomedical examples are too sparse to validate current generators or subtle edits. Keep unverified releases visibly untested. |
-| [Plagiarism study](protocol/plagiarism.md) | Retrieve earlier sources, align the reused passages and examine attribution. Test exact copying, patchwriting, mosaics, paraphrase and translation. Show where the index has no coverage. |
-| [Open reuse benchmarks](evidence/plagiarism-data.md) | Use clearly reusable material and version links. Treat copyrighted research-only benchmark scores as context. Separate credited overlap from actionable concerns. |
+| [Current frontier tests](../../evidence/frontier.md) | In [SnapJudge Appendix F](https://arxiv.org/html/2610.21062v2#A6), Pangram 4 labeled only 21.1% of GPT-6 Astra and 21.9% of Claude Opus 5.5 extracted scientific prose passages as AI or mixed. These are small, controlled passage experiments. The newest releases need new tests. |
+| [Free model-output datasets](../../evidence/open-frontier.md) | The most practical initial cases are arXiv abstract variants. The available biomedical examples are too sparse to validate current generators or subtle edits. Keep unverified releases visibly untested. |
+| [Plagiarism study](../../protocol/plagiarism.md) | Retrieve earlier sources, align the reused passages and examine attribution. Test exact copying, patchwriting, mosaics, paraphrase and translation. Show where the index has no coverage. |
+| [Open reuse benchmarks](../../evidence/plagiarism-data.md) | Use clearly reusable material and version links. Treat copyrighted research-only benchmark scores as context. Separate credited overlap from actionable concerns. |
 
 The proposed shared corpus would use only free, openly reusable material with verified terms. The earlier market panel is a comparison objective conditional on availability of valid public evidence. No paid API, private manuscript collection, restricted benchmark or external scoring service is required. The immediate comparator is the strongest reproducible open baseline on the same data.
 
@@ -31,7 +31,7 @@ A manuscript can support an estimate about the prose it contains. The same text 
 |---|---|
 | **0.999 → 0.596 AUROC** in an [oncology experiment](https://ascopubs.org/doi/10.1200/CCI.24.00077) | GPTZero's ranking changed dramatically between wholly generated GPT-4 abstracts and abstracts with a generated background. Benchmark realistic mixtures separately. |
 | **85.9% → 27.2%** in [SciSlopBench, Tables 2–3](https://arxiv.org/html/2610.00531v1) | The first figure is correct ranking within matched pairs. The second is sensitivity at 5% false positives on individual papers. Each answers a different question. |
-| **44.5% expected precision** in a [design scenario](protocol/analysis.md) | At 0.1% prevalence, 80% sensitivity and 0.1% false referrals, about 8 of 18 alerts in 10,000 submissions would be true. A referral cannot carry the weight of a verdict. |
+| **44.5% expected precision** in a [design scenario](../../protocol/analysis.md) | At 0.1% prevalence, 80% sensitivity and 0.1% false referrals, about 8 of 18 alerts in 10,000 submissions would be true. A referral cannot carry the weight of a verdict. |
 
 ## 1. Which problem is being solved?
 
@@ -51,7 +51,7 @@ The first two questions define the main benchmarks. The other questions need sep
 
 ### Medical writing
 
-The [medical evidence table](evidence/clinical.md) covers twelve studies across abstract experiments, sections, full manuscripts, languages and observed publishing. Early work by [Gao and colleagues](https://www.nature.com/articles/s41746-023-00819-6) found a detector AUROC of 0.94 on 50 genuine and 50 generated abstracts. Blinded reviewers missed generated work and flagged genuine writing. This remains a useful historical test. A small title-to-abstract task says little about discrimination among two equally polished trials.
+The [medical evidence table](../../evidence/clinical.md) covers twelve studies across abstract experiments, sections, full manuscripts, languages and observed publishing. Early work by [Gao and colleagues](https://www.nature.com/articles/s41746-023-00819-6) found a detector AUROC of 0.94 on 50 genuine and 50 generated abstracts. Blinded reviewers missed generated work and flagged genuine writing. This remains a useful historical test. A small title-to-abstract task says little about discrimination among two equally polished trials.
 
 The [ASCO study](https://ascopubs.org/doi/10.1200/CCI.24.00077) offers the best simple demonstration of task dependence. The investigators created both full abstracts and versions in which only the background changed. They also round-tripped originals through Spanish. At the studied thresholds, translated versions were flagged at 33%, 3% and 0% by three tools. A credible successor must separate a content decision from a language-service effect. Translation into publication English by a real research team is a stronger test than round-trip conversion.
 
@@ -61,7 +61,7 @@ Real-world denominators give a different warning. The [JAMA Network Open preprin
 
 ### AI and computer science
 
-The [AI research evidence table](evidence/scholarly.md) covers twelve resources. Three difficulties dominate.
+The [AI research evidence table](../../evidence/scholarly.md) covers twelve resources. Three difficulties dominate.
 
 1. **The paper can contain genuine model outputs as experimental data.** Quoted chats and model responses can dwarf the author narrative. A region detector that correctly recognizes model-written examples could produce an entirely wrong editorial interpretation. Mask them before measuring author prose and audit the mask separately.
 2. **The representation can change the task.** The [SnapJudge preprint](https://arxiv.org/abs/2610.21062) reported about 92% sensitivity on regenerated proof passages at a 0.1% calibration FPR using rendered images. Exact source, extracted text and page images retain different evidence. Require the same typesetting for matched controls and unseen rendering pipelines. The result warrants a math-specific experiment, with no presumption that it extends to whole papers.
@@ -73,11 +73,11 @@ The [FabTab preprint](https://arxiv.org/html/2603.19712v1) reports a sharp drop 
 
 In more than 15 million biomedical abstracts, [Kobak and colleagues](https://pubmed.ncbi.nlm.nih.gov/40601754/) estimated a lower bound of 13.5% with LLM processing in 2024. [Liang and colleagues](https://www.nature.com/articles/s41562-025-02273-8) estimated 22.5% of arXiv computer science abstract **sentences** were modified in September 2024. The units, periods and types of assistance differ. Neither value is a base rate for undisclosed substantive drafting. A diagnostic word list would mishandle topic drift, common wording and language differences.
 
-[An analysis of 13,867 disclosure statements](https://aclanthology.org/2026.findings-emnlp.2282/) found editing frequently reported. Rules also diverge across [JAMA](https://jamanetwork.com/journals/jama/fullarticle/2852772), [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) and even different tracks at the same conference. The [December NeurIPS position-track account](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/) describes 18 reversals among 60 authors who responded to requests for evidence. This is a case for procedural safeguards. Those responses were selected and do not measure detector FPR. See the [policy matrix and editorial experiment](protocol/governance.md).
+[An analysis of 13,867 disclosure statements](https://aclanthology.org/2026.findings-emnlp.2282/) found editing frequently reported. Rules also diverge across [JAMA](https://jamanetwork.com/journals/jama/fullarticle/2852772), [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) and even different tracks at the same conference. The [December NeurIPS position-track account](https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-position-paper-track/) describes 18 reversals among 60 authors who responded to requests for evidence. This is a case for procedural safeguards. Those responses were selected and do not measure detector FPR. See the [policy matrix and editorial experiment](../../protocol/governance.md).
 
 ## 3. What today's frontier means
 
-The [product comparison](evidence/products.md) identifies leading commercial options, version evidence, official eligibility, score meanings and independent tests. There is no defensible universal ranking across these materials. The aspirational commercial panel reflects current research-facing workflows and breadth of evidence, without assuming market share or negotiated access.
+The [product comparison](../../evidence/products.md) identifies leading commercial options, version evidence, official eligibility, score meanings and independent tests. There is no defensible universal ranking across these materials. The aspirational commercial panel reflects current research-facing workflows and breadth of evidence, without assuming market share or negotiated access.
 
 | Source of the result | What the organization reports | Why it cannot be the project's pass mark |
 |---|---|---|
@@ -139,13 +139,13 @@ For references, compare bibliographic fields with [Crossref](https://www.crossre
 | Can the target be labeled? | Two independent adjudicators agree on real histories, including difficult translations and rewrites. Rights and custody are explicit. | If labels collapse after review, study observed writing events or disclosure support. |
 | Can it be measured cheaply? | A small pilot estimates extraction reliability, consent yield, comparator access, discordance and annotation time. | If reliable history requires inaccessible material, limit the project to controlled benchmarks. |
 | Does a new method add value? | On development-only comparisons, mixed-case gains survive hard negatives, time shift, common text and matched FPR. | Reuse an open baseline if it performs equally well and meets privacy requirements. |
-| Can “better” be defended? | Independent tests and replication satisfy [the complete statistical criteria](protocol/analysis.md). | Withhold the broad claim for missing products, underpowered controls, unreachable operating points or a failed domain. |
+| Can “better” be defended? | Independent tests and replication satisfy [the complete statistical criteria](../../protocol/analysis.md). | Withhold the broad claim for missing products, underpowered controls, unreachable operating points or a failed domain. |
 | Is it worth using? | Shadow evaluation shows an advantage over structured disclosure alone with acceptable human burden. | Retain the disclosure route if screening offers too little incremental value. |
 
-The [AI pilot plan](protocol/pilot.md) proposes up to 240 families across three cohorts and specifies nine counterexamples and conditions for narrowing the work. The principal resource constraint is independent reference material. At a hypothetical 20 minutes per judgment, two readings of 240 cases cost 160 reviewer-hours before disputes. Three variants per family would take 480 hours if all require independent double review. Use actual pilot times to budget expansion. At the proposed safety threshold, even a test with zero errors needs 5,073 independent decisions in each of four control cells under the stated error allocation. The statistical plan explains why real sample needs may be much larger.
+The [AI pilot plan](../../protocol/pilot.md) proposes up to 240 families across three cohorts and specifies nine counterexamples and conditions for narrowing the work. The principal resource constraint is independent reference material. At a hypothetical 20 minutes per judgment, two readings of 240 cases cost 160 reviewer-hours before disputes. Three variants per family would take 480 hours if all require independent double review. Use actual pilot times to budget expansion. At the proposed safety threshold, even a test with zero errors needs 5,073 independent decisions in each of four control cells under the stated error allocation. The statistical plan explains why real sample needs may be much larger.
 
 ## 7. Scope of this review
 
-This targeted evidence review does not include a registered systematic review or a meta-analysis. The search covered primary research and preprints via scholarly and general web search, arXiv full-text discovery, PubMed-indexed records, proceedings, publishers, government publications, official product documentation and venue rules. The [review log](evidence/method.md) describes search families and limitations. The [evidence register](evidence/sources.csv) distinguishes study results from product claims and policy.
+This targeted evidence review does not include a registered systematic review or a meta-analysis. The search covered primary research and preprints via scholarly and general web search, arXiv full-text discovery, PubMed-indexed records, proceedings, publishers, government publications, official product documentation and venue rules. The [review log](../../evidence/method.md) describes search families and limitations. The [evidence register](../../evidence/sources.csv) distinguishes study results from product claims and policy.
 
 No unpublished manuscripts, participant logs, private datasets, API credentials or paid products were accessed. No detector was built, trained, run or independently benchmarked. The proposed English-first scope, pilot sizes, target thresholds, budgets and reviewer workflow are research choices for review. Nothing in the package establishes readiness to decide a manuscript's fate.

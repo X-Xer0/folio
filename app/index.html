@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';object-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' blob:;worker-src blob:;img-src data: blob:;font-src data: blob:;connect-src 'none';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Review English writing, compare passages with sources and check numbered citations. Folio processes your text in your browser.">
 <title>Folio 0.3 · Writing and source review</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163b34;font:15px/1.52 system-ui,sans-serif}
@@ -53,7 +55,7 @@ select{max-width:100%;padding:8px 12px;border-radius:6px;border:1px solid #b4c1b
 #printScores{display:none}
 @media print{#printScores{display:block;margin:10px 0}#scale,#navigator,#locate{display:none}#passageText{max-height:none;overflow:visible}.inspect{display:block}#context{break-inside:avoid}.block h3,#score,#scope,#meaning{color:#111!important}}
 </style></head><body>
-<header><div class="logo"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M2 8h11q6 0 6 6v22Q14 30 2 30" fill="#266d58"/><path d="M21 14Q25 8 36 8v22q-11 0-15 6" fill="#103e35"/><path d="M19 11Q20 1 31 1Q30 9 19 11" fill="#bd7c36"/></svg>Folio</div><nav><small>● &nbsp; Offline workspace · v0.3</small><button class="link" id="about">Methods &amp; limits</button></nav></header>
+<header><div class="logo"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M2 8h11q6 0 6 6v22Q14 30 2 30" fill="#266d58"/><path d="M21 14Q25 8 36 8v22q-11 0-15 6" fill="#103e35"/><path d="M19 11Q20 1 31 1Q30 9 19 11" fill="#bd7c36"/></svg>Folio</div><nav><small>● &nbsp; On-device analysis · v0.3</small><button class="link" id="about">Methods &amp; limits</button></nav></header>
 <main><div class="intro"><h1>Writing &amp; source review</h1><p>Check a paragraph or paper for AI writing patterns. Your text stays in this browser.</p></div>
 <div class="grid"><section class="panel" id="editor">
 <div class="row"><h2>Your text</h2><div class="actions"><select id="examples" aria-label="Load example">
@@ -102,13 +104,14 @@ select{max-width:100%;padding:8px 12px;border-radius:6px;border:1px solid #b4c1b
 </div>
 <div id="fullResults"><details id="legacy"><summary>Additional abstract check · Folio 0.2</summary><h3 id="ai"></h3><p id="aid"></p><p id="peak"></p><div id="legacyOutput"></div></details>
 <h2 id="hits">Source evidence</h2><div id="output"></div></div></section>
-</main><footer><span>Folio / Research edition 0.3</span><span>Processed on this device. No automatic authorship or originality verdict.</span></footer>
+</main><footer><span>Folio / Research edition 0.3</span><span>Processed on this device. No automatic authorship or originality verdict.</span>
+<a id="offline" href="./index.html" download="Folio-v0.3.html" hidden>Download offline app</a></footer>
 <dialog id="info"><div class="row"><h2>Methods &amp; limits</h2><button id="close">Close</button></div>
 <p><b>AI writing score.</b> Folio compares next-token predictions from two local language models, one fitted to original prose and one to model drafts. Each uses up to two prior tokens. A separate classifier learns words and phrase pairs. Folio combines these signals with variation in predictability, repetition and sentence lengths. No source matches enter the score.</p>
 <p>Scores measure model confidence against a balanced reference of historical originals and generated drafts. For example, 90% means the model favors the draft class at 9 to 1 in that reference. Real writing can have different odds. Scores never measure a fraction of AI-written words. The middle range is inconclusive. Neither end proves who wrote the text.</p>
 <p>Folio scores passages of 45–240 English words, skipping recognized quotations, fenced code and the bibliography. Extraction and language checks can fail. Each long text is split into roughly equal passages, sometimes mid-sentence. A mean combines scored passages by word count and has no paper-level calibration.</p>
 <div id="benchmark"></div>
-<p>Each row counts first passages. The reference row combines abstracts, technical Q&amp;A and historical books. Reference samples cover arXiv, technical Q&amp;A and historical books. Essay, biomedical and encyclopedia samples test transfer. Multiple examples may share an underlying work. Changing the comparison group only changes the context. Real editing, translation, mixed writing, unfamiliar styles and newer generators can defeat the model.</p>
+<p>Each row counts first passages. The reference row combines abstracts, technical Q&amp;A and historical books. Essay, biomedical and encyclopedia samples test transfer. Multiple examples may share an underlying work. Changing the comparison group only changes the context. Real editing, translation, mixed writing, unfamiliar styles and newer generators can defeat the model.</p>
 <p><b>General answers.</b> This comparison keeps the same text model and remaps its output using equal class weights on Databricks Dolly answers and generated variants. It only illustrates sensitivity to the choice of reference. On different Wikipedia articles and discussion pages, it missed more than half the scored drafts at 90%. Both cohorts are from the GPTTrace compilation.</p><div id="transfer"></div>
 <p><b>Extra abstract check in full review.</b> A local logistic classifier compares English word frequencies and two-word combinations with historical or model-drafted arXiv abstracts. It looks at an identified abstract or a short input, omitting simple quoted strings. It cannot infer intent, a particular generator or how much AI was used. Check extracted text and exclude quotations, templates and examples manually.</p>
 <p id="tradeoff"></p><div id="metrics"></div><p>The 100-word scan uses the strongest overlapping window. The two cutoffs use historical validation data. Choosing the more sensitive setting increases false alerts.</p>

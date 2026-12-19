@@ -8,6 +8,7 @@ const errors=[]
 p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});p.on('dialog',d=>d.accept());p.setDefaultTimeout(30000)
 p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
 await p.goto('file://'+process.cwd()+'/Folio.html')
+assert(await p.isHidden('#offline'))
 await p.click('#about')
 assert.match(await p.innerText('#metrics'),/67\/174/)
 await p.click('#close')

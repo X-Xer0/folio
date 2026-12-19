@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id)
+$('offline').hidden=!['https:','http:'].includes(location.protocol)
 function threshold(){return $('profile').value==='strict'?model.threshold:model.sensitive}
 function performanceTable(){
  const names=['arXiv historical','arXiv generated','GPT holdout','arXiv rewrite','arXiv roundtrip','medical historical','medical synthetic']

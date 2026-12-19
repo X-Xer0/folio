@@ -16,6 +16,17 @@ def b64(name):
 def js(value):
     return json.dumps(value,ensure_ascii=True).replace('<','\\u003c')
 notices='\n'.join(resource(p).decode() for p in ['pdfjs-dist/LICENSE','jszip/LICENSE.markdown','pako/LICENSE'])
+with (root/'study/prose-rights.csv').open(encoding='utf-8') as source:
+    credits = [
+        'Folio data sources',
+        'Selected texts were filtered and converted to model features and aggregate results.',
+        'The source library contains arXiv abstract metadata with links to the original records.',
+        'https://github.com/X-Xer0/folio/blob/main/environment/README.md',
+    ]
+    for row in csv.DictReader(source):
+        credits.append('\n'.join([row['attribution_text'], row['processing_scope'],
+                                  row['source_url'], row['license_url']]))
+notices='\n\n'.join([*credits, notices])
 engine=(app/'screen.js').read_text()
 prose=(app/'prose.js').read_text()
 model_bytes=(app/'prose-model.json').read_bytes()

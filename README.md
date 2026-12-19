@@ -1,16 +1,19 @@
 # Folio
 
 [![Build and test](https://github.com/X-Xer0/folio/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/X-Xer0/folio/actions/workflows/checks.yml)
-**Version 0.3 · local research preview** · [Writing model, results and limitations](PROSE.md) · [Earlier abstract and source checks](RELEASE.md)
 
-Folio checks English paragraphs and manuscripts entirely in the browser. **Check writing** runs a text model without sending it any source documents. **Full review** also runs the v0.2 abstract, overlap, retrieval and citation checks. No server, account or key is needed.
+**[Open Folio](https://x-xer0.github.io/folio/)** · Research preview v0.3 · [Writing model and limitations](PROSE.md) · [Abstract and source checks](RELEASE.md)
+
+Folio reviews English paragraphs and manuscripts in your browser. **Check writing** scores passages for patterns associated with generated drafts. **Full review** adds abstract analysis, source matching, related papers and numbered citation checks.
+
+GitHub Pages serves the app. Folio processes your text and files on your device. No account or API key is required. For offline use, choose **Download offline app** in the footer and open the saved HTML file.
 
 > [!IMPORTANT]
 > A writing score can be wrong in either direction. It does not establish authorship, measure the share of AI-written words or justify a disciplinary decision. A source match can be legitimate. A search with no matches cannot certify originality.
 
 ## Try it
 
-1. Open **Folio-v0.3.html** or the extracted **Folio.html** in a recent desktop browser.
+1. Open [Folio](https://x-xer0.github.io/folio/) in a recent desktop browser. The initial download is about 11 MB before compression.
 2. Select **AI paragraph**, then **Check writing**. This deliberately retained example shows an inconclusive result for known generated prose. Compare the main score with the estimate for general answers.
 3. Paste 45 or more English words or import a trusted TXT, Markdown, PDF or DOCX file. Check the extracted text. Select passages to see their scores and locate the text.
 4. Compare **AI abstract** with **Published abstract** using **Full review**. The published abstract is in the local library, so expect 100% overlap. Adding other sources leaves the writing scores unchanged.
@@ -34,7 +37,7 @@ The example uses [arXiv 2005.11045](https://arxiv.org/abs/2005.11045).
 | Related sources | BM25 and latent semantic analysis rank search leads independently of the overlap percentage. |
 | Citation consistency | Bracketed numbers are compared with a numbered bibliography. This cannot verify the existence or accuracy of citations. |
 
-The [v0.2 development results](RELEASE.md) report false alerts, abstentions and family-level uncertainty. The proposed 0.1% safety standard remains unverified. [Research archive](RESEARCH-INDEX.md) covers earlier studies and proposed validation.
+The [v0.2 development results](RELEASE.md) report false alerts, abstentions and family-level uncertainty. The proposed 0.1% safety standard remains unverified. [Research archive](docs/research/) covers earlier studies and proposed validation.
 
 ## Build from source
 
@@ -48,10 +51,14 @@ npm run build
 
 Open the generated **Folio.html**. For Python tests, the browser smoke test, training and package verification, see [Reproduction](environment/README.md).
 
+## Publishing
+
+After the [checks](.github/workflows/checks.yml) pass on `main`, GitHub Actions deploys the verified HTML as the only file on GitHub Pages. Pull requests run the checks without deploying.
+
 ## Project guide
 
 - [Browser app](app/) and [tests](tests/)
-- [Evaluation scripts and results](study/) and [data provenance](study/rights.csv)
+- [Evaluation scripts and results](study/) with [writing data sources](study/prose-rights.csv) and [abstract data sources](study/rights.csv)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 
 No license has been granted for reuse of the original code. Third-party data and libraries retain their [respective terms](environment/README.md).
