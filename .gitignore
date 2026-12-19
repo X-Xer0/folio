@@ -42,4 +42,4 @@ decisions02*.csv
 reuse02-*.json
 *.png
 
-!docs/preview.png
+!docs/*.png
