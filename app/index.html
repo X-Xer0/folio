@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';object-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline' blob:;worker-src blob:;img-src data: blob:;font-src data: blob:;connect-src 'none';base-uri 'none';form-action 'none'">
-<title>Folio 0.2 · Abstract and source review</title>
+<title>Folio 0.3 · Writing and source review</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163b34;font:15px/1.52 system-ui,sans-serif}
 header,main,footer{margin:auto;width:min(1160px,92%)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -28,33 +28,93 @@ select{max-width:100%;padding:8px 12px;border-radius:6px;border:1px solid #b4c1b
 .mode small{display:block;max-width:100%}
 #metrics{overflow:auto}table{border-collapse:collapse;font-size:13px;width:100%}td,th{text-align:left;padding:7px;border-bottom:1px solid #ced9d2}#progress{accent-color:#145344}mark{background:#f9e7ae;color:#283e32}
 @media print{.evidence .block p,.evidence .block .tag{color:black!important}}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.hint{display:block;margin-top:11px}
+.side{min-width:0}.mode{margin-top:18px;padding-bottom:0}.mode label{font-size:14px}.mode small{line-height:1.4}
+#writing{padding-bottom:5px}#writing h3,.block h3{color:#d1e3d9;font-weight:500}
+#score{font-size:31px;line-height:1.18;margin:7px 0 13px}#scope{margin-top:12px}
+#scale{margin:18px 0 15px}#track{position:relative;height:6px;border-radius:4px;background:linear-gradient(to right,#a7dac4 10%,#79968a 10% 90%,#edc578 90%)}
+#pin{position:absolute;top:50%;width:13px;height:13px;border:2px solid #103e35;border-radius:100%;background:#fff;transform:translate(-50%,-50%)}
+#scale .row{margin-top:6px;gap:4px}#passageNote{margin:12px 0;color:#435951;font-size:14px}
+#navigator{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto;padding:4px}
+#navigator button{font-size:13px;font-weight:500;padding:7px 11px;border-radius:5px;font-variant-numeric:tabular-nums}
+#navigator button[data-band="high"]{background:#fae9c3;color:#694005}
+#navigator button[data-band="low"]{background:#e3f2ea}
+#navigator button[aria-pressed="true"]{outline:2px solid #175641;outline-offset:1px}
+.inspect{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:28px;margin:15px 0}
+#passageText{font:17px/1.6 Georgia;color:#2d443b;max-height:220px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;margin:10px 0}
+#effects{border-top:1px solid #dce4dc;padding-top:10px;font-size:14px;color:#425953}
+#context{background:#f0f4ee;padding:18px 20px;border-radius:9px}
+#context label{font-weight:600;font-size:14px}#cohort{display:block;width:100%;margin:7px 0 12px}
+#comparison p{font-size:14px;color:#233f37;margin:10px 0}
+#sensitivity{border-top:1px solid #c7d6cc;padding-top:12px;margin-top:12px}#answerScore{font-size:14px;margin:5px 0}#caution{display:block;margin-top:8px;line-height:1.55}
+#hits{margin-top:28px}#benchmark,#transfer{overflow:auto}#writing:has(+ [hidden]){border:none}.evidence #scope{color:#d5e4da}#msg[data-ok]{color:#27604f}#info{width:min(720px,95vw)}
+:focus-visible{outline:3px solid #a25e1d;outline-offset:2px}
+@media(max-width:820px){.inspect{grid-template-columns:minmax(0,1fr);gap:14px}.intro h1{font-size:35px}#context{padding:14px}#editor .footrow{align-items:stretch}.actions button{flex:1}.actions{width:100%}.mode select{width:100%}.lib{padding:15px}#score{font-size:27px}}
+#printScores{display:none}
+@media print{#printScores{display:block;margin:10px 0}#scale,#navigator,#locate{display:none}#passageText{max-height:none;overflow:visible}.inspect{display:block}#context{break-inside:avoid}.block h3,#score,#scope,#meaning{color:#111!important}}
 </style></head><body>
-<header><div class="logo"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M2 8h11q6 0 6 6v22Q14 30 2 30" fill="#266d58"/><path d="M21 14Q25 8 36 8v22q-11 0-15 6" fill="#103e35"/><path d="M19 11Q20 1 31 1Q30 9 19 11" fill="#bd7c36"/></svg>Folio</div><nav><small>● &nbsp; Offline workspace · v0.2</small><button class="link" id="about">Methods &amp; limits</button></nav></header>
-<main><div class="intro"><h1>Abstract &amp; source review</h1><p>Explore abstract style, locate shared text and check numbered references. Research use only.</p></div>
+<header><div class="logo"><svg width="37" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M2 8h11q6 0 6 6v22Q14 30 2 30" fill="#266d58"/><path d="M21 14Q25 8 36 8v22q-11 0-15 6" fill="#103e35"/><path d="M19 11Q20 1 31 1Q30 9 19 11" fill="#bd7c36"/></svg>Folio</div><nav><small>● &nbsp; Offline workspace · v0.3</small><button class="link" id="about">Methods &amp; limits</button></nav></header>
+<main><div class="intro"><h1>Writing &amp; source review</h1><p>Check a paragraph or paper for AI writing patterns. Your text stays in this browser.</p></div>
 <div class="grid"><section class="panel" id="editor">
-<div class="row"><h2>Paper text</h2><div><button class="link" id="example">Try example</button> <button id="upload">↑ Import paper</button></div></div>
+<div class="row"><h2>Your text</h2><div class="actions"><select id="examples" aria-label="Load example">
+<option value="">Try an example</option>
+<option value="draft">AI paragraph</option>
+<option value="abstract">AI abstract</option>
+<option value="paper">Published abstract</option>
+</select><button id="upload">Import file</button></div></div>
 <input hidden id="file" type="file" accept=".txt,.pdf,.docx,.md">
-<textarea id="paper" spellcheck="false" aria-label="Paper text" placeholder="Paste an English abstract or manuscript here…"></textarea>
-<div class="row"><small id="words">0 words</small><button class="link" id="clear">Clear paper</button></div>
-<div class="row mode"><label for="profile">Abstract screening</label>
-<select id="profile"><option value="strict">Conservative</option><option value="sensitive">Higher sensitivity</option></select>
-<small id="tradeoff"></small></div><div class="footrow row"><small>TXT, PDF or DOCX · 10 MB per file · 250k characters</small><button id="cancel" hidden>Cancel</button><button id="run" class="primary" disabled>Review paper &nbsp; →</button></div>
+<textarea id="paper" spellcheck="false" aria-label="Your text" placeholder="Paste at least 45 words of English prose here…"></textarea>
+<div class="row"><small id="words">0 words</small><button class="link" id="clear">Clear</button></div>
+<div class="footrow row"><small>TXT, MD, PDF or DOCX · up to 10 MB</small><div class="actions">
+<button id="cancel" hidden>Cancel</button><button id="run" disabled>Full review</button><button id="check" class="primary" disabled>Check writing</button></div></div>
+<small class="hint">Full review also looks for shared text and checks numbered citations.</small>
 <progress id="progress" style="width:100%" hidden></progress><div id="msg" role="status"></div>
 </section>
 <div class="side">
 <section class="panel evidence" aria-live="polite"><div class="row"><h2>Findings</h2><span class="tag" id="state">Ready</span></div>
-<div class="block"><span class="tag">01 &nbsp; Abstract style</span><strong id="ai">Awaiting text</strong><p id="aid">Experimental screen for English abstracts of 90–350 words. Body passages are exploratory.</p><p id="peak" style="margin-top:9px"></p></div>
-<div class="block"><span class="tag">02 &nbsp; Source overlap</span><strong id="reuse">Awaiting text</strong><p id="rd">Checks the manuscript for matching word sequences. A match alone cannot establish plagiarism.</p></div><div class="block"><span class="tag">03 &nbsp; Citation check</span><p id="citations"></p></div></section>
+<div class="block" id="writing">
+<h3 id="scoreLabel">AI writing score</h3>
+<strong id="score">Awaiting text</strong>
+<div id="scale" hidden><div id="track"><span id="pin"></span></div>
+<div class="row"><small>Human-like</small><small>Inconclusive</small><small>AI-like</small></div></div>
+<p id="meaning"></p><p id="scope"></p>
+</div>
+<div class="block" id="sourceStatus" hidden><h3>Source overlap</h3><strong id="reuse"></strong><p id="rd"></p></div>
+<div class="block" id="citeStatus" hidden><h3>Citation check</h3><p id="citations"></p></div></section>
 <section class="panel lib"><div class="row"><h2>Source library</h2><span id="count" class="tag"></span></div><p id="library"></p>
-<input hidden id="source" type="file" accept=".txt,.md,.pdf,.docx" multiple><div class="row"><button id="add">＋ Add sources</button><button class="link" id="reset" hidden>Remove added</button></div></section></div></div>
-<section class="panel" id="details" hidden><div class="row"><h2 id="hits">Source evidence</h2><div><button id="export">Save JSON</button> <button id="print">Print report</button></div></div><div id="output"></div></section>
-</main><footer><span>Folio / Research edition 0.2</span><span>Processed on this device. No automatic authorship or originality verdict.</span></footer>
+<input hidden id="source" type="file" accept=".txt,.md,.pdf,.docx" multiple><div class="row"><button id="add">＋ Add sources</button><button class="link" id="reset" hidden>Remove added</button></div>
+<div class="row mode"><label for="profile">Extra abstract check</label>
+<select id="profile"><option value="strict">Conservative</option><option value="sensitive">Higher sensitivity</option></select>
+<small>Full review only. This setting leaves the AI writing score unchanged.</small></div></section></div></div>
+<section class="panel" id="details" hidden><div class="row"><h2>Writing evidence</h2><div><button id="export">Save JSON</button> <button id="print">Print report</button></div></div><div id="passageReview" hidden>
+<p id="passageNote"></p>
+<p id="printScores"></p><div id="navigator" role="group" aria-label="Select a passage"></div>
+<div class="inspect">
+<div><div class="row"><h3 id="selection"></h3><button class="link" id="locate">Locate in text</button></div>
+<p id="passageText"></p>
+<div id="effects"></div></div>
+<section id="context"><label for="cohort">Compare this passage with</label>
+<select id="cohort"><option value="reference">All reference samples</option><option value="arxiv">Research abstracts</option><option value="se">Technical Q&amp;A</option><option value="gutenberg">Historical books</option><option value="asap2">Student essays</option><option value="medical">Biomedical passages</option><option value="encyclopedia">Encyclopedia passages</option></select>
+<div id="comparison"></div><small id="caution"></small>
+<div id="sensitivity"><h3>General answers</h3><p id="answerScore"></p>
+<small>This second estimate uses a different calibration. Both can be wrong, especially outside their samples.</small></div></section>
+</div>
+</div>
+<div id="fullResults"><details id="legacy"><summary>Additional abstract check · Folio 0.2</summary><h3 id="ai"></h3><p id="aid"></p><p id="peak"></p><div id="legacyOutput"></div></details>
+<h2 id="hits">Source evidence</h2><div id="output"></div></div></section>
+</main><footer><span>Folio / Research edition 0.3</span><span>Processed on this device. No automatic authorship or originality verdict.</span></footer>
 <dialog id="info"><div class="row"><h2>Methods &amp; limits</h2><button id="close">Close</button></div>
-<p><b>Writing.</b> A local logistic classifier compares English word frequencies and two-word combinations with historical or model-drafted arXiv abstracts. It looks at an identified abstract or a short input, omitting simple quoted strings. It cannot infer intent, a particular generator or how much AI was used. Check extracted text and exclude quotations, templates and examples manually.</p>
-<div id="metrics"></div><p>The 100-word scan uses the strongest overlapping window. The two cutoffs use historical validation data. Choosing the more sensitive setting increases false alerts.</p>
-<p>GPT-labeled drafts were excluded from fitting. This is a retrospective experiment. Dataset model names are unverified. The tool cannot distinguish editing from substantive drafting, certify originality or support disciplinary decisions.</p>
+<p><b>AI writing score.</b> Folio compares next-token predictions from two local language models, one fitted to original prose and one to model drafts. Each uses up to two prior tokens. A separate classifier learns words and phrase pairs. Folio combines these signals with variation in predictability, repetition and sentence lengths. No source matches enter the score.</p>
+<p>Scores measure model confidence against a balanced reference of historical originals and generated drafts. For example, 90% means the model favors the draft class at 9 to 1 in that reference. Real writing can have different odds. Scores never measure a fraction of AI-written words. The middle range is inconclusive. Neither end proves who wrote the text.</p>
+<p>Folio scores passages of 45–240 English words, skipping recognized quotations, fenced code and the bibliography. Extraction and language checks can fail. Each long text is split into roughly equal passages, sometimes mid-sentence. A mean combines scored passages by word count and has no paper-level calibration.</p>
+<div id="benchmark"></div>
+<p>Each row counts first passages. The reference row combines abstracts, technical Q&amp;A and historical books. Reference samples cover arXiv, technical Q&amp;A and historical books. Essay, biomedical and encyclopedia samples test transfer. Multiple examples may share an underlying work. Changing the comparison group only changes the context. Real editing, translation, mixed writing, unfamiliar styles and newer generators can defeat the model.</p>
+<p><b>General answers.</b> This comparison keeps the same text model and remaps its output using equal class weights on Databricks Dolly answers and generated variants. It only illustrates sensitivity to the choice of reference. On different Wikipedia articles and discussion pages, it missed more than half the scored drafts at 90%. Both cohorts are from the GPTTrace compilation.</p><div id="transfer"></div>
+<p><b>Extra abstract check in full review.</b> A local logistic classifier compares English word frequencies and two-word combinations with historical or model-drafted arXiv abstracts. It looks at an identified abstract or a short input, omitting simple quoted strings. It cannot infer intent, a particular generator or how much AI was used. Check extracted text and exclude quotations, templates and examples manually.</p>
+<p id="tradeoff"></p><div id="metrics"></div><p>The 100-word scan uses the strongest overlapping window. The two cutoffs use historical validation data. Choosing the more sensitive setting increases false alerts.</p>
+<p>GPT-labeled drafts were excluded from fitting. Among 805 scored GPT-labeled reference drafts, 662 reached the 90% band. An additional 45 were skipped. This is a retrospective experiment. Dataset model names are unverified. The tool cannot distinguish editing from substantive drafting, certify originality or support disciplinary decisions.</p>
 <p>Topic suggestions combine BM25 and latent semantic analysis trained on English arXiv abstracts. They cannot verify borrowing. Citation checks compare bracketed numbers against a numbered list. They cannot verify that a source exists or supports a claim.</p>
 <p><b>Overlap.</b> Exact runs of nine or more words or nearby runs of at least five words are compared with local sources. For every source, a second pass checks chains of three-word fragments with at least 18 matching words. Only distinct matched words count. A standalone References or Bibliography heading ends the search. Citation hints are approximate. Check chronology, prior versions and attribution. Translation, heavy paraphrase and sources outside this library can be missed.</p>
 <p>Use trusted files. Text extraction can miss columns, scans, notes and equations. Documents stay in memory until cleared or reloaded. Exports include excerpts. External links open only when selected.</p>
-<p><b>Credits.</b> <a href="https://huggingface.co/datasets/VoightKampffLabs/slop-detect-dataset-v6">VoightKampffLabs v6</a> (CC BY 4.0), arXiv abstract metadata (CC0), <a href="https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026">TextSight</a> (external evaluation only). PDF.js by Mozilla (Apache 2.0), JSZip (MIT). <button id="licenses" class="link">License notices</button></p></dialog>
+<p><b>Credits.</b> <a href="https://huggingface.co/datasets/VoightKampffLabs/slop-detect-dataset-v6">VoightKampffLabs v6</a> (CC BY 4.0), arXiv abstract metadata (CC0), older Project Gutenberg excerpts, Stack Overflow contributors (CC BY-SA 4.0), <a href="https://huggingface.co/datasets/nakas/gpttrace-text-train">Andrew Nakas, GPTTrace training collection</a> (OpenAssistant/oasst2, Apache 2.0, and The Kubernetes Authors, CC BY 4.0). Additional calibration on Databricks Dolly (CC BY-SA 3.0) and evaluation on Wikipedia contributors’ articles and talk pages (CC BY-SA 4.0). Essays from The Learning Agency Lab, ASAP 2.0 (CC BY 4.0), and <a href="https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026">TextSight</a> (external evaluation only). PDF.js by Mozilla (Apache 2.0), JSZip (MIT). <button id="licenses" class="link">License notices</button></p></dialog>
 <script>/*INJECT*/</script></body></html>

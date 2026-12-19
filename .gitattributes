@@ -3,3 +3,6 @@
 app/library.json linguist-generated=true
 app/model.json linguist-generated=true
 app/vectors.json linguist-generated=true
+app/prose-model.json linguist-generated=true
+study/prose-results.json linguist-generated=true
+study/books.json linguist-generated=true

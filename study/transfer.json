@@ -1,0 +1,88 @@
+{
+  "calibration": [
+    {
+      "max": 79,
+      "slope": 0.41021380959465453,
+      "bias": 1.0838801358113876,
+      "views": 10763
+    },
+    {
+      "max": 149,
+      "slope": 0.5594128233710756,
+      "bias": 1.801640493635665,
+      "views": 7444
+    },
+    {
+      "max": 240,
+      "slope": 0.6688182869775626,
+      "bias": 2.387117737796584,
+      "views": 3342
+    }
+  ],
+  "counts": [
+    {
+      "cohort": "wiki-talk original",
+      "total": 3000,
+      "scored": 2596,
+      "abstained": 404,
+      "high": 2,
+      "middle": 1690,
+      "low": 904,
+      "families": 3000,
+      "families_high": 2
+    },
+    {
+      "cohort": "wiki-talk draft",
+      "total": 2079,
+      "scored": 1214,
+      "abstained": 865,
+      "high": 427,
+      "middle": 774,
+      "low": 13,
+      "families": 2079,
+      "families_high": 427
+    },
+    {
+      "cohort": "wikipedia original",
+      "total": 5737,
+      "scored": 5618,
+      "abstained": 119,
+      "high": 266,
+      "middle": 4941,
+      "low": 411,
+      "families": 5737,
+      "families_high": 266
+    },
+    {
+      "cohort": "wikipedia draft",
+      "total": 5455,
+      "scored": 4662,
+      "abstained": 793,
+      "high": 2163,
+      "middle": 2487,
+      "low": 12,
+      "families": 5455,
+      "families_high": 2163
+    }
+  ],
+  "performance": [
+    {
+      "cohort": "wiki-talk",
+      "scored": 3810,
+      "brier": 0.10043,
+      "ece": 0.05538,
+      "phrase_auc": 0.95512,
+      "sequence_auc": 0.89173,
+      "combined_auc": 0.94022
+    },
+    {
+      "cohort": "wikipedia",
+      "scored": 10280,
+      "brier": 0.18391,
+      "ece": 0.15857,
+      "phrase_auc": 0.85641,
+      "sequence_auc": 0.77932,
+      "combined_auc": 0.86147
+    }
+  ]
+}

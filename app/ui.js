@@ -41,7 +41,8 @@ function refresh(){
  $('reset').hidden=!extra.length
  const n=tokens($('paper').value).length
  $('words').textContent=n.toLocaleString('en')+' words'
- $('run').disabled=!n
+ $('check').disabled=$('run').disabled=!n
+ resetProse()
  $('msg').textContent=''
  $('ai').textContent=$('reuse').textContent=n?'Ready to review':'Awaiting text'
  $('aid').textContent='Experimental screen for English abstracts of 90–350 words. Style only. No manuscript-level authorship conclusion.'
@@ -99,22 +100,35 @@ async function upload(event,source){
   if(version!==v)return
   if(source&&extra.concat(list).reduce((sum,x)=>sum+x[1].length,0)>2500000)throw Error('Combined sources exceed 2.5 million characters.')
   if(source)extra.push(...list)
-  else $('paper').value=list[0][1]
+  else {$('examples').value='';$('paper').value=list[0][1]}
   refresh()
   $('msg').textContent=source?'Added '+list.length+' source(s).':'Check the extracted text before reviewing.'
  }catch(e){if(version===v)$('msg').textContent='Import failed. '+e.message}
 }
-$('paper').oninput=refresh
+$('paper').oninput=()=>{$('examples').value='';refresh()}
 $('file').onchange=e=>upload(e,false)
 $('source').onchange=e=>upload(e,true)
 $('add').onclick=()=>$('source').click()
 $('upload').onclick=()=>$('file').click()
 $('reset').onclick=()=>{extra=[];refresh()}
-$('example').onclick=()=>{
- const entry=library.find(r=>r[0].includes('2005.11045'))||library[0]
- clearInput(entry[1]);$('msg').textContent='Example from '+entry[0]+'. Its original is in the library.'
+$('examples').onchange=()=>{
+ const which=$('examples').value
+ if(!which)return
+ if(which==='paper'){
+  $('cohort').value='arxiv'
+  const entry=library.find(r=>r[0].includes('2005.11045'))||library[0]
+  clearInput(entry[1]);$('msg').textContent='Example from '+entry[0]+'. Its original is in the library.'
+ }else if(which==='abstract'){
+  $('cohort').value='arxiv'
+  clearInput('Gradual pattern mining aims to identify relationships between numerical attributes that vary together. Existing approaches often rely on strict pairwise comparisons, making them sensitive to small fluctuations in noisy data. In this work, we propose a threshold-based framework for extracting gradual patterns from numerical datasets. Our method assigns an attribute-specific tolerance to each comparison, allowing users to distinguish meaningful changes from minor variations. We introduce a pruning strategy that reduces the number of candidate patterns while preserving those that satisfy the specified constraints. To assess the impact of these thresholds, we describe an evaluation protocol that varies the noise level, sample size, and number of attributes independently. The proposed framework provides a flexible approach to incorporating domain knowledge into gradual pattern discovery and offers a basis for studying the trade-off between computational efficiency and pattern stability.')
+  $('msg').textContent='Illustrative AI abstract on the published example’s topic. It describes a hypothetical study.'
+ }else{
+  $('cohort').value='reference'
+  clearInput('Urban green spaces play an important role in shaping the quality of life in growing cities. By providing opportunities for physical activity, social interaction, and relaxation, parks can support both physical and mental well-being. However, these benefits are not distributed equally across neighborhoods. Residents of densely populated areas often face barriers such as limited access, inadequate maintenance, and a lack of safe walking routes. Addressing these challenges requires a coordinated approach that combines thoughtful urban planning with meaningful community engagement. By involving residents in the design and management of local parks, cities can create more inclusive spaces that reflect the diverse needs of their communities.')
+  $('msg').textContent='AI-written demonstration created for Folio. It is outside the source library.'
+ }
 }
-$('clear').onclick=()=>clearInput('')
+$('clear').onclick=()=>{$('examples').value='';clearInput('')}
 $('about').onclick=()=>$('info').showModal()
 $('close').onclick=()=>$('info').close()
 function download(name,text){
@@ -122,7 +136,7 @@ function download(name,text){
 }
 $('licenses').onclick=()=>download('license-notices.txt',notices)
 $('export').onclick=()=>{
- if(report&&confirm('This file includes text excerpts and local filenames. Save a private copy?'))download('folio-review.json',JSON.stringify(report,null,2))
+ if(report&&confirm(report.mode==='writing'?'Save writing scores and passage offsets locally?':'This file includes text excerpts and local filenames. Save a private copy?'))download('folio-review.json',JSON.stringify(report,null,2))
 }
 $('print').onclick=()=>window.print()
 function node(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
@@ -132,35 +146,49 @@ function titleLink(parent,item){
  const el=node(parent,valid?'a':'span',item.name)
  if(valid){el.href=item.url;el.target='_blank';el.rel='noopener noreferrer'}
 }
-function analyze(text){
+function analyze(text,writingOnly){
  return new Promise((resolve,reject)=>{
   const url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
   try{active=new Worker(url)}finally{URL.revokeObjectURL(url)}
   active.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data.report)
   active.onerror=()=>reject(Error('Local worker unavailable. Open this file in a recent browser.'))
-  active.postMessage({text,records:library.concat(extra),model:{...model,threshold:threshold()},vectors,peakThreshold:peakLimits[$('profile').value]})
+  active.postMessage(writingOnly?{text,writingOnly}:{text,records:library.concat(extra),model:{...model,threshold:threshold()},vectors,peakThreshold:peakLimits[$('profile').value]})
  })
 }
-$('run').onclick=()=>{
+$('run').onclick=()=>review(false)
+$('check').onclick=()=>review(true)
+function review(writingOnly){
  refresh()
  $('progress').hidden=false
  $('cancel').hidden=false
  const v=version
- $('run').disabled=true;$('state').textContent='Checking…'
+ $('check').disabled=$('run').disabled=true;$('state').textContent='Checking…'
  setTimeout(async()=>{
   if(version!==v)return
   try{
    const text=$('paper').value
    if(text.length>250000)throw Error('Please review a shorter document.')
-   const r=await analyze(text)
+   const r=await analyze(text,writingOnly)
    if(v!==version)return
-   if(!r.words)throw Error('No prose before the bibliography.')
-   report={edition:'Folio 0.2',datasetRevision:model.revision,modelHash,profile:$('profile').value,metrics:performanceTable(),threshold:threshold(),date:new Date().toISOString(),limits:'Experimental historical vs model-drafted abstract style. Related sources are leads only. Scores are margins, not probabilities. Verify source, quotation and chronology manually. No authorship or plagiarism verdict.',library:'arXiv subset L01 + local files',added:extra.map(x=>x[0]),offsets:'UTF-16, end exclusive',...r}
+   if(!writingOnly&&!r.words)throw Error('No prose before the bibliography.')
+   const about={edition:'Folio 0.3',date:new Date().toISOString(),offsets:'UTF-16, end exclusive',
+    mode:writingOnly?'writing':'full',proseModelHash:proseResults.sha256,
+    interpretation:'Passage score from 0 to 1, calibrated on balanced reference classes. Scores of at least 0.9 are AI-like and at most 0.1 human-like. Other scores are inconclusive. Null means abstention. Multiple passages use a word-weighted mean over scored words only. Effects are centered contributions before calibration. answerScore is a sensitivity check using general answers, with no change to the main score. Scores are unreliable on new domains, especially essays and biomedical prose. No authorship or plagiarism verdict.'}
+   report=writingOnly?{...about,...r}:{...about,datasetRevision:model.revision,modelHash,profile:$('profile').value,
+    metrics:performanceTable(),threshold:threshold(),limits:'Additional abstract scores are margins. Related sources are leads only. Verify source, quotation and chronology manually.',
+    library:'arXiv subset L01 + local files',added:extra.map(x=>x[0]),...r}
+   showProse(r.prose)
+   $('details').hidden=false
+   $('state').textContent='Reviewed'
+   $('msg').dataset.ok='true'
+   $('msg').textContent='Review complete. See the evidence and export options below.'
+   if(writingOnly)return
+   $('fullResults').hidden=$('sourceStatus').hidden=$('citeStatus').hidden=false
    $('ai').textContent=r.writing.score===undefined?'Abstained · '+r.writing.status:r.writing.status
    $('aid').textContent=$('profile').selectedOptions[0].text+' · '+r.writing.count+' English word tokens examined. '+(r.writing.score===undefined?'Paste an English abstract of 90–350 words to test the classifier.':'Experimental style signal only. Edits can be missed and original writing can trigger a signal.')
    $('peak').textContent=r.peak?(r.peak.signal?'100-word review signal · inspect passage below.':'No 100-word window above its separate cutoff.'):'100-word scan unavailable. Requires 180–350 eligible tokens.'
    if(r.peak?.signal){
-    const block=node($('output'),'article','')
+    const block=node($('legacyOutput'),'article','')
     node(block,'h3','Experimental abstract window · 100 words')
     node(block,'p',text.slice(r.peak.start,r.peak.stop))
     node(block,'small','Highest-scoring window. This does not locate verified AI-authored words.')
@@ -170,10 +198,9 @@ $('run').onclick=()=>{
    $('rd').textContent=(r.incomplete?'Comparison limit reached. Matches may be missing. ':'')+r.matchedWords+' of '+r.words+' words matched. Verify attribution and prior versions. Sources outside this library may be missed.'
    $('citations').textContent=r.citations.status==='unavailable'?'Not assessed · numbered list or bracketed citations missing':r.citations.missing.length?'Check missing entries · '+r.citations.missing.join(', '):r.citations.used+' distinct bracketed numbers found in the list. Content unverified.'
    $('state').textContent=r.incomplete?'Partial':'Reviewed'
-   $('details').hidden=false
    $('hits').textContent='Source evidence · '+r.matches.length
    if(r.passages.length){
-    const section=node($('output'),'details','')
+    const section=node($('legacyOutput'),'details','')
     section.open=false
     node(section,'summary','Explore manuscript writing · '+r.passages.length+' passages')
     node(section,'p','Exploratory only. This abstract model is unvalidated on body prose. More passages increase false alarms. No paper-level AI verdict.')
@@ -210,9 +237,9 @@ $('run').onclick=()=>{
     node(a,'small','BM25 '+d.bm25.toFixed(2)+' · Topic cosine '+d.cosine.toFixed(2))
     node(a,'p',d.excerpt)
    }
-   $('msg').textContent='Review complete. Evidence and export options are below.'
   }catch(e){$('state').textContent='Cannot review';$('msg').textContent=e.message}
-  finally{if(v===version){active?.terminate();active=null;$('run').disabled=false;$('progress').hidden=true;$('cancel').hidden=true}}
+  finally{if(v===version){active?.terminate();active=null;$('check').disabled=$('run').disabled=false;$('progress').hidden=true;$('cancel').hidden=true}}
  },60)
 }
+proseBenchmarks()
 refresh()

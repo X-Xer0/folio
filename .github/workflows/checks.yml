@@ -38,4 +38,4 @@ jobs:
         run: |
           python package_release.py "$RUNNER_TEMP/folio"
           cd "$RUNNER_TEMP/folio"
-          sha256sum --check Folio-v0.2-SHA256SUMS.txt
+          sha256sum --check Folio-v0.3-SHA256SUMS.txt

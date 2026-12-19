@@ -4,13 +4,13 @@
     "pdfjs-dist": "4.10.38"
   },
   "name": "folio-local",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "test": "node tests/screen.cjs && node tests/v2.cjs",
+    "test": "node tests/screen.cjs && node tests/v2.cjs && node tests/prose.cjs",
     "build": "python3 build.py"
   }
 }

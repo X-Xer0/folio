@@ -17,8 +17,15 @@ def js(value):
     return json.dumps(value,ensure_ascii=True).replace('<','\\u003c')
 notices='\n'.join(resource(p).decode() for p in ['pdfjs-dist/LICENSE','jszip/LICENSE.markdown','pako/LICENSE'])
 engine=(app/'screen.js').read_text()
-data=dict(pdfModule=b64('pdf.min.mjs'),pdfWorker=b64('pdf.worker.min.mjs'),notices=notices,
-          workerCode=engine+'\n'+(app/'worker.js').read_text())
+prose=(app/'prose.js').read_text()
+model_bytes=(app/'prose-model.json').read_bytes()
+results=json.loads((root/'study/prose-results.json').read_text())
+if hashlib.sha256(model_bytes).hexdigest()!=results['sha256']:
+    raise ValueError('Re-evaluate the prose model before bundling.')
+transfer=json.loads((root/'study/transfer.json').read_text())
+prose_engine='const answerBands='+js(transfer['calibration'])+';\n'+prose+'\nconst proseModel='+js(json.loads(model_bytes))+';\n'
+data=dict(proseResults=results,answerStudy=transfer,pdfModule=b64('pdf.min.mjs'),pdfWorker=b64('pdf.worker.min.mjs'),notices=notices,
+          workerCode=prose_engine+engine+'\n'+(app/'worker.js').read_text())
 for key in ['library','model','vectors']:
     data[key]=json.loads((app/(key+'.json')).read_text())
 data['modelHash']=hashlib.sha256((app/'model.json').read_bytes()).hexdigest()
@@ -31,7 +38,7 @@ for profile,suffix in [('strict',''),('sensitive','-sensitive')]:
 code=resource('jszip/dist/jszip.min.js').decode()+'\n;\n'
 for key,value in data.items():
     code+='const '+key+'='+js(value)+';\n'
-code+=engine+'\n'+(app/'ui.js').read_text()
+code+=engine+'\n'+(app/'prose-ui.js').read_text()+'\n'+(app/'ui.js').read_text()
 tpl=(app/'index.html').read_text()
 if '</script' in code.lower() or tpl.count('/*INJECT*/')!=1:
     raise ValueError('Invalid bundle or injection point')

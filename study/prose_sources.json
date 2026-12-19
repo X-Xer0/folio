@@ -1,0 +1,23 @@
+{
+  "v6": "2cacb746dc7d2c7c7061142b06465ae291f057a9",
+  "books": "96951ee0ac1ace595f94cbed7946c2f875531465b25da36d32ff0cf578ee2d48",
+  "gpttrace": {
+    "collection": "https://huggingface.co/datasets/nakas/gpttrace-text-train",
+    "revision": "3f31325869bfc5414c1e8c713a6a4fd75b3eebb7",
+    "path": "permissive/train.parquet",
+    "sha256": "bbdf445b450ce52daa66195ac04db06c46fdb7899f149797c4b520f401a14f2c",
+    "rights": {
+      "asap2": "CC-BY-4.0",
+      "oasst2": "Apache-2.0",
+      "docs-k8s": "CC-BY-4.0"
+    },
+    "share_path": "share-alike/train.parquet",
+    "share_sha256": "f681835f4c0071889b0c9e58af9ea7b8eee5c697664126d46bf08f4d6e7d42ed"
+  },
+  "textsight": {
+    "revision": "423b1768f0827675295fd6dc3cd255ad2f411183",
+    "sha256": {
+      "human_wikipedia_pre2022.jsonl": "bb9e9f918a4edf44a491400850f6e3027916943b26c153df2a56ae75b6853889"
+    }
+  }
+}
